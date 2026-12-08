@@ -122,6 +122,7 @@
   .plan__list .is-off .ic { color: var(--icon-grey-high); }
   .plan .ch-btn { margin-top: auto; }
   .plans__foot { display: grid; gap: var(--sp-8); margin-top: var(--sp-24); }
+  .plan-pick { display: none; }
 
   /* ─── Rails (testimonials, videos) ─── */
   .rail-nav { display: flex; gap: var(--sp-8); }
@@ -217,7 +218,11 @@
   .foot__social { display: flex; gap: var(--sp-4); margin-left: auto; }
   @media (max-width: 839px) {
     .foot__top { grid-template-columns: 1fr; gap: var(--sp-32); }
-    .foot__social { margin-left: calc(-1 * var(--sp-12)); width: 100%; }
+    /* Bottom bar stacks: copyright, CIN on its own line, legal links in two even columns, then social */
+    .foot__bottom { display: grid; gap: var(--sp-12); }
+    .foot__cin { display: block; }
+    .foot__legal { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 0 var(--sp-32); }
+    .foot__social { margin-left: calc(-1 * var(--sp-12)); }
     .ch-footer { padding-bottom: var(--sp-80); }
   }
 
@@ -249,7 +254,11 @@
     .fx__tab { flex: none; width: auto; min-height: 44px; gap: var(--sp-8); background: var(--fill-grey-muted); font-size: var(--ch-font-label-md); }
     .fx__tab .ic { display: none; }
     .fx__panel { position: static; padding: var(--sp-24); }
-    .plans { grid-template-columns: 1fr; }
+    /* Tablet: three narrow cards side by side; the Recommended chip sits above the plan name */
+    .plans { gap: var(--sp-16); }
+    .plan { padding: var(--sp-16); }
+    .plan__top { flex-direction: column-reverse; align-items: flex-start; justify-content: flex-start; min-height: 72px; }
+    .plan__price span { flex-basis: 100%; }
     .plan__list li { min-height: 56px; }
     .nums { grid-template-columns: 1fr; gap: var(--sp-32); }
     .priv__card--lead .priv__body { padding: var(--sp-24); }
@@ -285,12 +294,66 @@
     .fx__tabs { margin-inline: calc(-1 * var(--sp-16)); padding-inline: var(--sp-16); }
     .fx__panel { padding: var(--sp-20) var(--sp-16); gap: var(--sp-20); }
     .rail { gap: var(--sp-16); }
-    .tcard { padding: var(--sp-20); }
-    .say__rows {
-      -webkit-mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent);
-      mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent);
+    /* Plans as a three-up picker, like the app: all three visible at once */
+    .plan-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-12); margin-bottom: var(--sp-16); padding-top: var(--sp-12); }
+    .plan-pick button {
+      position: relative; display: grid; grid-template-rows: 1fr auto; text-align: left;
+      border-radius: var(--radius-md); background: var(--bg-primary); box-shadow: var(--elevation-1), var(--elevation-2);
     }
-    .say__rows { gap: var(--sp-16); }
+    .plan-pick__body { display: grid; gap: var(--sp-4); align-content: start; padding: var(--sp-16) var(--sp-8) var(--sp-12) var(--sp-12); }
+    .plan-pick__for { font-size: var(--ch-font-body-md); line-height: 1.5rem; }
+    .plan-pick strong { font-size: var(--ch-font-title-lg); line-height: 1.875rem; font-weight: 700; }
+    .plan-pick__foot {
+      display: flex; align-items: center; min-height: 40px; padding: var(--sp-4) var(--sp-8) var(--sp-4) var(--sp-12);
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      background: var(--fill-grey-muted); color: var(--label-grey-medium);
+      font-size: var(--ch-font-label-sm); line-height: 1rem;
+    }
+    .plan-pick__foot { white-space: nowrap; }
+    /* "Popular" pill: solid brand red, as in the user's reference (approved exception to tonal chips) */
+    .plan-pick__tag {
+      position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%);
+      padding: var(--sp-2) var(--sp-12); border-radius: var(--radius-full);
+      background: var(--fill-primary-prominent); color: var(--label-static-white-high);
+      font-size: var(--ch-font-label-sm); line-height: 1rem; font-weight: 700;
+    }
+    .plan-pick button[aria-checked="true"] {
+      background: linear-gradient(var(--fill-secondary-low), var(--fill-secondary-low)), var(--bg-primary);
+      box-shadow: 0 0 0 2px var(--fill-secondary-prominent);
+    }
+    .plan-pick button[aria-checked="true"] .plan-pick__foot { background: var(--fill-secondary-high); color: var(--label-grey-high); }
+    .plan-pick button:focus-visible { box-shadow: 0 0 0 2px var(--fill-secondary-prominent), var(--focus-ring); }
+    /* Narrow phones (360): tighter tiles so the bottom line stays on one line */
+    @media (max-width: 399px) {
+      .plan-pick { gap: var(--sp-8); }
+      .plan-pick__body { padding-inline: var(--sp-8) var(--sp-4); }
+      .plan-pick__foot { padding-inline: var(--sp-8) var(--sp-4); }
+    }
+    /* Only the chosen plan's card shows; its name and price are already in the picker */
+    .plans { grid-template-columns: 1fr; }
+    .plans[data-sel="0"] > li:not(:nth-child(1)),
+    .plans[data-sel="1"] > li:not(:nth-child(2)),
+    .plans[data-sel="2"] > li:not(:nth-child(3)) { display: none; }
+    .plan { padding: var(--sp-4) var(--sp-16) var(--sp-16); gap: var(--sp-12); }
+    .plan--pick { box-shadow: var(--elevation-2); }
+    .plan__top, .plan__price, .plan__sub { display: none; }
+    .plan__list { border-top: 0; }
+    .plan__list li { min-height: 48px; padding-block: var(--sp-4); }
+    .plan__list li:last-child { border-bottom: 0; }
+    .plan .ch-btn { background: var(--btn-bg-primary-prominent); color: var(--btn-label-primary-prominent); }
+    .plans__foot { margin-top: var(--sp-12); }
+    .tcard { padding: var(--sp-20); }
+    /* Phones: nothing moves. All seven quotes sit in one row you swipe, one full card at a time, so each is easy to read. */
+    .say__rows {
+      -webkit-mask-image: none; mask-image: none;
+      display: flex; gap: var(--sp-12); overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: var(--sp-4) var(--sp-16); scroll-padding-inline: var(--sp-16); scrollbar-width: none;
+    }
+    .say__rows::-webkit-scrollbar { display: none; }
+    .say__row, .js .say__row { display: contents; animation: none; }
+    .say__row > li { width: 86%; scroll-snap-align: start; }
+    .say__row > li[aria-hidden="true"] { display: none; }
+    .say__ctrl { display: none; }
     .nums__grid { gap: var(--sp-12); }
     .stat { padding: var(--sp-16); }
     .stat dd { font-size: var(--ch-font-title-lg); line-height: 1.875rem; }
@@ -515,7 +578,14 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <p class="ch-body-lg">Every plan includes CricInsights and an ad-free CricHeroes.</p>
       </div>
       <!-- Developers: each Buy now button starts the web purchase for its plan (data-plan). Target URL to be decided. -->
-      <ul class="plans">
+      <!-- Compact screens (below 600 px): the three plans sit side by side as a picker, like the app,
+           so all three show without scrolling. The chosen plan's list and Buy now button show below. -->
+      <div class="plan-pick" role="radiogroup" aria-label="Choose your plan">
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="PRO Ninety: ₹249 for 3 months, ₹83 per month"><span class="plan-pick__body"><span class="plan-pick__for">3 months</span><strong class="ch-num">₹249</strong></span><span class="plan-pick__foot">₹83 per month</span></button>
+        <button type="button" role="radio" aria-checked="true" aria-label="PRO Annum, popular: ₹499 for 1 year, ₹42 per month"><span class="plan-pick__tag">Popular</span><span class="plan-pick__body"><span class="plan-pick__for">1 year</span><strong class="ch-num">₹499</strong></span><span class="plan-pick__foot">₹42 per month</span></button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="PRO Infinity: ₹4,999 for a lifetime, free PRO t-shirt"><span class="plan-pick__body"><span class="plan-pick__for">Lifetime</span><strong class="ch-num">₹4,999</strong></span><span class="plan-pick__foot">Free PRO t-shirt</span></button>
+      </div>
+      <ul class="plans" id="plan-list" data-sel="1">
         <li class="ch-card plan reveal">
           <div class="plan__top"><h3 class="ch-title-lg">PRO Ninety</h3></div>
           <p class="plan__price"><strong class="ch-headline-lg ch-num">₹249</strong><span class="ch-body-md">for 3 months</span></p>
@@ -530,7 +600,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <a class="ch-btn ch-btn--grey" href="#" data-plan="ninety" aria-label="Buy PRO Ninety">Buy now</a>
         </li>
         <li class="ch-card plan plan--pick reveal">
-          <div class="plan__top"><h3 class="ch-title-lg">PRO Annum</h3><span class="ch-chip ch-chip--action">Recommended</span></div>
+          <div class="plan__top"><h3 class="ch-title-lg">PRO Annum</h3><span class="ch-chip ch-chip--action">Popular</span></div>
           <p class="plan__price"><strong class="ch-headline-lg ch-num">₹499</strong><span class="ch-body-md">for 1 year</span></p>
           <p class="ch-body-sm plan__sub">About ₹42 a month</p>
           <ul class="plan__list">
@@ -557,7 +627,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         </li>
       </ul>
       <div class="plans__foot reveal">
-        <p class="ch-body-sm note"><i class="ic" data-ic="info" data-s="16"></i>Buy here on the web, or in the CricHeroes app. <a class="link" href="https://crhero.link/campaign/iSwv">Open the app</a></p>
+        <p class="ch-body-sm note"><i class="ic" data-ic="info" data-s="16"></i><span>Buy here on the web, or in the CricHeroes app. <a class="link" href="https://crhero.link/campaign/iSwv">Open&nbsp;the&nbsp;app</a></span></p>
       </div>
     </div>
   </section>
@@ -747,7 +817,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       </nav>
     </div>
     <div class="foot__bottom">
-      <p class="ch-body-sm">&copy; 2016&ndash;2026 CricHeroes Pvt. Ltd. All rights reserved. CIN: U72901GJ2016PTC092938</p>
+      <p class="ch-body-sm">&copy; 2016&ndash;2026 CricHeroes Pvt. Ltd. All rights reserved. <span class="foot__cin">CIN:&nbsp;U72901GJ2016PTC092938</span></p>
       <ul class="foot__legal">
         <li><a href="https://cricheroes.com/terms-of-services">Terms of service</a></li>
         <li><a href="https://cricheroes.com/privacypolicy">Privacy policy</a></li>
@@ -863,6 +933,25 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     $('span', sayBtn).textContent = paused ? 'Play' : 'Pause';
   });
 
+  /* Plan picker (compact screens): choose a plan, show its card */
+  var picks = $$('.plan-pick button'), plans = $('.plans');
+  function choose(i, focus) {
+    picks.forEach(function (b, n) { b.setAttribute('aria-checked', String(n === i)); b.tabIndex = n === i ? 0 : -1; });
+    plans.dataset.sel = String(i);
+    /* Cards hidden by the picker never met the scroll reveal, so show them now */
+    $$('.reveal', plans).forEach(function (el) { el.classList.add('is-in'); });
+    if (focus) picks[i].focus();
+  }
+  picks.forEach(function (b, i) {
+    b.addEventListener('click', function () { choose(i); });
+    b.addEventListener('keydown', function (e) {
+      var to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      choose((to + picks.length) % picks.length, true);
+    });
+  });
+
   /* Rails: previous / next */
   $$('.rail-nav').forEach(function (nav) {
     var rail = document.getElementById(nav.dataset.rail), btns = $$('button', nav);
@@ -910,9 +999,9 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   var watch = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { seen[en.target.id] = en.isIntersecting; });
     var past = $('#hero-cta').getBoundingClientRect().bottom < 0;
-    bar.dataset.show = String(past && !seen['plans-cta'] && !seen['nums-cta'] && !seen['site-footer']);
+    bar.dataset.show = String(past && !seen['plan-list'] && !seen['nums-cta'] && !seen['site-footer']);
   });
-  ['hero-cta', 'plans-cta', 'nums-cta', 'site-footer'].forEach(function (id) { watch.observe(document.getElementById(id)); });
+  ['hero-cta', 'plan-list', 'nums-cta', 'site-footer'].forEach(function (id) { watch.observe(document.getElementById(id)); });
 })();
 </script>
 </body>
