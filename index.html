@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CricHeroes PRO</title>
+<meta name="description" content="CricHeroes PRO gives you CricInsights, an ad-free app and a store discount. Plans start at ₹249 for 3 months.">
+<!-- CricHeroes page · archetype: landing · route: cricheroes.com/cricheroes-pro
+     Redesign of the live PRO page (8 Dec 2026). The site header and footer are unchanged:
+     they are rebuilt in site-chrome.css only so the review shows the real frame.
+     Tokens: ds/tokens.css · Components: ds/base.css · Light theme only.
+     Icons: <i class="ic" data-ic="slug" data-s="20"></i>, then run scripts/embed-icons.ps1.
+     Images are loaded from media.cricheroes.in (the live page's own assets). -->
+<link rel="stylesheet" href="ds/tokens.css">
+<link rel="stylesheet" href="ds/base.css">
+<link rel="stylesheet" href="site-chrome.css">
+<style>
+  /* Page-specific styles: tokens only (see ch-web-ds hard rules). */
+  html { scroll-behavior: smooth; scroll-padding-top: var(--sp-80); }
+  /* No orphans: never leave a single word on the last line (user rule, 8 Dec 2026).
+     Headings and short intro lines are balanced; longer text uses pretty wrapping. */
+  h1, h2, h3, .sec-head p, .hero__lede, .hero__price, .nums__lead p, .fx__cap p, .priv__body p, .foot__brand p, .note { text-wrap: balance; }
+  p, li, blockquote, dt, dd { text-wrap: pretty; }
+  .sec--white { background: var(--bg-primary); }
+  .sec-head { display: grid; gap: var(--sp-12); max-width: var(--container-reading); margin-bottom: var(--sp-32); }
+  .sec-head--split { max-width: none; grid-template-columns: 1fr auto; align-items: end; column-gap: var(--sp-24); }
+  .sec-head--split > div:first-child { display: grid; gap: var(--sp-12); max-width: var(--container-reading); }
+  .sec-head p { color: var(--label-grey-medium); }
+  .link {
+    display: inline-flex; align-items: center; gap: var(--sp-4); min-height: 44px;
+    color: var(--brand-secondary-60); font-weight: 700; border-radius: var(--radius-xs);
+  }
+  .link:hover { color: var(--brand-secondary-80); }
+  .note { display: flex; gap: var(--sp-8); align-items: flex-start; color: var(--label-grey-medium); }
+  .note .ic { margin-top: var(--sp-2); }
+
+  /* Scroll reveal: only when JS is on and motion is allowed */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .reveal { transform: translateY(var(--sp-16)); visibility: hidden; transition: transform 500ms ease; }
+    .js .reveal.is-in { transform: none; visibility: visible; }
+  }
+
+  /* ─── Hero ─── */
+  .hero { position: relative; overflow: hidden; background: var(--bg-primary); }
+  .hero__parabola {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.16; pointer-events: none;
+  }
+  .hero__grid {
+    position: relative; display: grid; grid-template-columns: 7fr 5fr;
+    gap: var(--sp-48); align-items: center;
+  }
+  .hero__text { display: grid; gap: var(--sp-24); justify-items: start; }
+  .hero__lede { color: var(--label-grey-medium); max-width: 34rem; }
+  .hero__points { display: flex; flex-wrap: wrap; gap: var(--sp-8) var(--sp-24); }
+  .hero__points li { display: inline-flex; align-items: center; gap: var(--sp-8); font-weight: 500; }
+  .hero__points .ic { color: var(--icon-secondary-high); }
+  .hero__price { color: var(--label-grey-medium); }
+  .hero__price strong { color: var(--label-grey-high); font-weight: 700; }
+  .hero__phones { position: relative; display: flex; justify-content: center; align-items: flex-end; min-height: 480px; }
+  .hero__phones img { mix-blend-mode: multiply; width: 220px; height: auto; }
+  .hero__phones { gap: var(--sp-16); }
+  .hero__phones img + img { margin-bottom: calc(-1 * var(--sp-48)); }
+
+  /* ─── Privileges ─── */
+  .priv { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--sp-24); }
+  .priv__card { grid-column: span 3; padding: 0; gap: 0; overflow: hidden; }
+  .priv__card img { width: 100%; height: auto; aspect-ratio: 7 / 6; object-fit: cover; object-position: top; }
+  .priv__body { display: grid; gap: var(--sp-8); padding: var(--sp-20); align-content: start; }
+  .priv__body p { color: var(--label-grey-medium); }
+  .priv__tags { display: flex; flex-wrap: wrap; gap: var(--sp-8); margin-top: var(--sp-4); }
+  .priv__card--lead { grid-column: span 12; flex-direction: row; align-items: stretch; }
+  .priv__card--lead .priv__body { flex: 1; padding: var(--sp-40); gap: var(--sp-16); align-content: center; justify-items: start; }
+  .priv__card--lead img { width: 46%; height: auto; aspect-ratio: 7 / 6; max-height: 400px; }
+
+  /* ─── CricInsights explorer ─── */
+  .fx { display: grid; grid-template-columns: 5fr 7fr; gap: var(--sp-32); align-items: start; }
+  .fx__tabs { display: grid; gap: var(--sp-4); }
+  .fx__tab {
+    display: flex; align-items: center; gap: var(--sp-16); width: 100%; min-height: 48px;
+    padding: var(--sp-8) var(--sp-16); border-radius: var(--radius-sm); text-align: left;
+    font-size: var(--ch-font-body-md); font-weight: 500; color: var(--label-grey-high);
+    transition: background-color 150ms ease;
+  }
+  .fx__tab:hover { background: var(--fill-grey-muted); }
+  .fx__tab .ch-num { color: var(--label-grey-medium); font-size: var(--ch-font-label-md); min-width: var(--sp-20); }
+  .fx__tab .ic { margin-left: auto; visibility: hidden; }
+  .fx__tab[aria-selected="true"] { background: var(--fill-secondary-muted); color: var(--brand-secondary-60); font-weight: 700; }
+  .fx__tab[aria-selected="true"] .ch-num { color: var(--brand-secondary-60); }
+  .fx__tab[aria-selected="true"] .ic { visibility: visible; }
+  .fx__panel {
+    display: grid; grid-template-columns: auto 1fr; gap: var(--sp-32); align-items: center;
+    padding: var(--sp-32); border-radius: var(--radius-lg); background: var(--bg-secondary);
+    position: sticky; top: var(--sp-80);
+  }
+  .fx__shot { width: 232px; height: 500px; border-radius: var(--radius-md); background: var(--bg-primary); display: grid; place-items: center; }
+  .fx__shot img { height: 468px; width: auto; }
+  .fx__cap { display: grid; gap: var(--sp-12); align-content: center; }
+  .fx__cap p { color: var(--label-grey-medium); }
+  .fx__points { display: grid; gap: var(--sp-8); margin-top: var(--sp-4); text-align: left; }
+  .fx__points li { display: flex; align-items: flex-start; gap: var(--sp-8); font-weight: 500; }
+  .fx__points .ic { margin-top: var(--sp-2); color: var(--icon-secondary-high); }
+  .note .link { min-height: 0; display: inline; }
+
+  /* ─── Plans ─── */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-24); align-items: stretch; }
+  .plan { padding: var(--sp-24); gap: var(--sp-20); }
+  .plan--pick { box-shadow: 0 0 0 2px var(--fill-secondary-prominent), var(--elevation-3); }
+  .plan__top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8); min-height: 32px; }
+  .plan__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--sp-8); }
+  .plan__price span { color: var(--label-grey-medium); }
+  .plan__sub { color: var(--label-grey-medium); margin-top: calc(-1 * var(--sp-12)); }
+  .plan__list { display: grid; border-top: 1px solid var(--fill-grey-low); }
+  .plan__list li {
+    display: grid; grid-template-columns: auto 1fr; column-gap: var(--sp-12); align-content: center;
+    min-height: 64px; padding-block: var(--sp-8); border-bottom: 1px solid var(--fill-grey-low);
+  }
+  .plan__list .ic { grid-row: span 2; align-self: center; color: var(--icon-secondary-high); }
+  .plan__list small { font-size: var(--ch-font-label-sm); line-height: 1rem; color: var(--label-grey-medium); }
+  .plan__list .is-off { color: var(--label-grey-medium); }
+  .plan__list .is-off .ic { color: var(--icon-grey-high); }
+  .plan .ch-btn { margin-top: auto; }
+  .plans__foot { display: grid; gap: var(--sp-8); margin-top: var(--sp-24); }
+
+  /* ─── Rails (testimonials, videos) ─── */
+  .rail-nav { display: flex; gap: var(--sp-8); }
+  .rail-nav .ch-btn[disabled] { background: var(--btn-bg-grey-disable); color: var(--btn-label-grey-disable); }
+  .rail {
+    display: flex; gap: var(--sp-24); overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: calc(-1 * var(--sp-8)); padding: var(--sp-8) var(--sp-8) var(--sp-16);
+    scroll-padding-inline: var(--sp-8); scrollbar-width: none; border-radius: var(--radius-md);
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > li { flex: 0 0 min(380px, 86%); scroll-snap-align: start; }
+  /* Testimonials: two rows of quote cards drifting in opposite directions on a teal tint.
+     They pause on hover, on focus and with the Pause button; reduced motion gets hand-scrolled rows. */
+  .say { overflow: hidden; background: var(--bg-primary); }
+  .say .sec-head { justify-items: center; text-align: center; margin-inline: auto; }
+  .say__rows {
+    display: grid; gap: var(--sp-24);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  }
+  .say__row { display: flex; gap: var(--sp-24); width: max-content; padding-block: var(--sp-4); }
+  .say__row > li { flex: none; width: min(400px, 80vw); }
+  /* White section, so the cards take the grey surface (no shadow) to stand apart */
+  .tcard { height: 100%; gap: var(--sp-16); padding: var(--sp-24); border-radius: var(--radius-lg); background: var(--bg-secondary); box-shadow: none; }
+  .tcard__by { display: flex; align-items: center; gap: var(--sp-12); }
+  .tcard__by img { width: 48px; height: 48px; border-radius: var(--radius-full); object-fit: cover; background: var(--fill-grey-low); }
+  .tcard__by span { display: block; color: var(--label-grey-medium); }
+  .tcard__by::after {
+    content: "\201D"; margin-left: auto; height: var(--sp-32); overflow: hidden;
+    font-size: var(--ch-font-display-lg); line-height: 1; font-weight: 700; color: var(--fill-secondary-high);
+  }
+  .tcard blockquote { font-size: var(--ch-font-body-md); line-height: 1.5rem; }
+  .say__ctrl { display: flex; justify-content: center; margin-top: var(--sp-24); }
+  /* The script makes four copies of each row; one copy's width is 25 % of the track plus a quarter gap */
+  @keyframes say-drift { to { transform: translateX(calc(-25% - var(--sp-4) - var(--sp-2))); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .say__row { animation: say-drift 50s linear infinite; }
+    .js .say__row--back { animation-direction: reverse; }
+    .say__rows:hover .say__row,
+    .say__rows:focus-within .say__row,
+    .say[data-paused="true"] .say__row { animation-play-state: paused; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .say__rows { -webkit-mask-image: none; mask-image: none; }
+    .say__row { width: auto; overflow-x: auto; padding-inline: var(--sp-24); }
+    .say__ctrl { display: none; }
+  }
+
+  .video { padding: 0; gap: 0; overflow: hidden; height: 100%; }
+  .video__play { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--fill-grey-low); }
+  .video__play img, .video__play iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+  .video__play .ic {
+    position: absolute; inset: 0; margin: auto; box-sizing: content-box; padding: var(--sp-16);
+    border-radius: var(--radius-full); background: var(--bg-primary); color: var(--icon-grey-prominent);
+    box-shadow: var(--elevation-4); transition: transform 150ms ease;
+  }
+  .video__play:hover .ic { transform: scale(1.08); }
+  .video__play:focus-visible { box-shadow: inset var(--focus-ring); }
+  .video h3 { padding: var(--sp-16) var(--sp-20) var(--sp-20); }
+
+  /* ─── Numbers ─── */
+  .nums { display: grid; grid-template-columns: 5fr 7fr; gap: var(--sp-48); align-items: center; }
+  .nums__lead { display: grid; gap: var(--sp-16); justify-items: start; }
+  .nums__lead p { color: var(--label-grey-medium); }
+  .nums__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-16); }
+  .stat { gap: var(--sp-4); }
+  .stat dd { order: -1; font-size: var(--ch-font-headline-lg); line-height: 3rem; font-weight: 700; letter-spacing: -0.01em; }
+  .stat dt { color: var(--label-grey-medium); }
+  .assoc { grid-column: 1 / -1; display: grid; gap: var(--sp-12); }
+  .assoc dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-16); }
+  .assoc dl > div { display: flex; flex-direction: column; }
+  .assoc dd { order: -1; font-size: var(--ch-font-title-lg); line-height: 1.875rem; font-weight: 700; }
+  .assoc dt { color: var(--label-grey-medium); font-size: var(--ch-font-body-sm); }
+
+  /* ─── Footer ─── */
+  .foot__top { display: grid; grid-template-columns: 3fr 9fr; gap: var(--sp-48); padding-bottom: var(--sp-40); }
+  .foot__brand { display: grid; gap: var(--sp-16); align-content: start; justify-items: start; }
+  .foot__brand > a { border-radius: var(--radius-xs); }
+  .foot__brand > a img { height: 40px; width: auto; }
+  .foot__brand strong { color: var(--label-grey-high); font-weight: 700; }
+  .foot__brand .ch-btn img { width: 20px; height: 20px; }
+  .foot__cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sp-24); }
+  @media (max-width: 1199px) { .foot__cols { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
+  .foot__cols .ch-eyebrow { margin-bottom: var(--sp-8); color: var(--label-grey-high); }
+  /* Link rows: 28 px with a mouse, 44 px on touch screens (tap target) */
+  .foot__cols a, .foot__legal a { display: inline-flex; align-items: center; min-height: 28px; border-radius: var(--radius-xs); }
+  @media (pointer: coarse) { .foot__cols a, .foot__legal a { min-height: 44px; } }
+  .foot__bottom {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-8) var(--sp-24);
+    padding-top: var(--sp-16); border-top: 1px solid var(--fill-grey-low);
+  }
+  .foot__legal { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-24); }
+  .foot__social { display: flex; gap: var(--sp-4); margin-left: auto; }
+  @media (max-width: 839px) {
+    .foot__top { grid-template-columns: 1fr; gap: var(--sp-32); }
+    .foot__social { margin-left: calc(-1 * var(--sp-12)); width: 100%; }
+    .ch-footer { padding-bottom: var(--sp-80); }
+  }
+
+  /* ─── Sticky action bar (below 840 px, after the hero button scrolls away) ─── */
+  .buybar { display: none; }
+
+  /* ─── Expanded (840–1199) ─── */
+  @media (max-width: 1199px) {
+    .hero__grid { gap: var(--sp-24); }
+    .hero__phones img { width: 200px; }
+    .priv__card { grid-column: span 6; }
+    .priv__card--lead { grid-column: span 12; }
+    .fx__panel { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .fx__points { justify-self: center; }
+    .fx__shot { height: 420px; width: 200px; }
+    .fx__shot img { height: 392px; }
+  }
+
+  /* ─── Medium and compact (below 840) ─── */
+  @media (max-width: 839px) {
+    .hero__grid { grid-template-columns: 1fr; }
+    .hero__phones { min-height: 0; padding-bottom: var(--sp-48); }
+    .fx { grid-template-columns: 1fr; gap: var(--sp-16); }
+    .fx__tabs {
+      display: flex; overflow-x: auto; gap: var(--sp-8); scrollbar-width: none;
+      margin-inline: calc(-1 * var(--sp-24)); padding: var(--sp-4) var(--sp-24);
+    }
+    .fx__tabs::-webkit-scrollbar { display: none; }
+    .fx__tab { flex: none; width: auto; min-height: 44px; gap: var(--sp-8); background: var(--fill-grey-muted); font-size: var(--ch-font-label-md); }
+    .fx__tab .ic { display: none; }
+    .fx__panel { position: static; padding: var(--sp-24); }
+    .plans { grid-template-columns: 1fr; }
+    .plan__list li { min-height: 56px; }
+    .nums { grid-template-columns: 1fr; gap: var(--sp-32); }
+    .priv__card--lead .priv__body { padding: var(--sp-24); }
+
+    .buybar {
+      position: fixed; inset: auto 0 0 0; z-index: 55;
+      display: flex; align-items: center; justify-content: space-between; gap: var(--sp-16);
+      padding: var(--sp-12) var(--sp-16);
+      background: var(--bg-primary); box-shadow: var(--elevation-5);
+      transform: translateY(110%); visibility: hidden;
+      transition: transform 200ms ease, visibility 200ms;
+    }
+    .buybar[data-show="true"] { transform: none; visibility: visible; }
+    .buybar p { display: grid; }
+    .buybar span { color: var(--label-grey-medium); font-size: var(--ch-font-label-sm); line-height: 1rem; }
+  }
+
+  /* ─── Compact (below 600) ─── */
+  @media (max-width: 599px) {
+    .sec-head { margin-bottom: var(--sp-24); }
+    .sec-head--split { grid-template-columns: 1fr; }
+    .rail-nav { display: none; }
+    .hero__text { gap: var(--sp-20); }
+    .hero__text .ch-btn { width: 100%; }
+    .hero__points { gap: var(--sp-8) var(--sp-16); }
+    .hero__phones img { width: 156px; }
+    .hero__phones { gap: var(--sp-12); }
+    .hero__phones img + img { margin-bottom: calc(-1 * var(--sp-32)); }
+    .priv { gap: var(--sp-16); }
+    .priv__card { grid-column: span 12; }
+    .priv__card--lead { flex-direction: column-reverse; }
+    .priv__card--lead img { width: 100%; max-height: none; aspect-ratio: 7 / 6; }
+    .fx__tabs { margin-inline: calc(-1 * var(--sp-16)); padding-inline: var(--sp-16); }
+    .fx__panel { padding: var(--sp-20) var(--sp-16); gap: var(--sp-20); }
+    .rail { gap: var(--sp-16); }
+    .tcard { padding: var(--sp-20); }
+    .say__rows {
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent);
+      mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent);
+    }
+    .say__rows { gap: var(--sp-16); }
+    .nums__grid { gap: var(--sp-12); }
+    .stat { padding: var(--sp-16); }
+    .stat dd { font-size: var(--ch-font-title-lg); line-height: 1.875rem; }
+    .nums__lead .ch-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<!-- ch-icons:start --><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="ic-back-arrow-Stroke-24" viewBox="2617.81 273.05 19.26 19.26"><g> <path d="M2630.28 287.883C2630.07 288.139 2629.69 288.173 2629.43 287.961L2629.82 287.498L2629.43 287.961L2629.43 287.958C2629.43 287.956 2629.42 287.953 2629.42 287.949C2629.41 287.941 2629.4 287.929 2629.38 287.915C2629.34 287.885 2629.29 287.841 2629.22 287.784C2629.09 287.672 2628.9 287.511 2628.67 287.316C2628.22 286.925 2627.61 286.394 2627 285.837C2626.4 285.282 2625.78 284.692 2625.31 284.184C2625.08 283.932 2624.87 283.687 2624.72 283.469C2624.64 283.36 2624.57 283.245 2624.51 283.13C2624.46 283.026 2624.4 282.867 2624.4 282.683C2624.4 282.5 2624.46 282.341 2624.51 282.237C2624.57 282.122 2624.64 282.007 2624.72 281.898C2624.87 281.68 2625.08 281.435 2625.31 281.183C2625.78 280.675 2626.4 280.085 2627 279.53C2627.61 278.973 2628.22 278.442 2628.67 278.051C2628.9 277.855 2629.09 277.695 2629.22 277.582C2629.29 277.526 2629.34 277.482 2629.38 277.452C2629.4 277.437 2629.41 277.426 2629.42 277.418C2629.42 277.414 2629.43 277.411 2629.43 277.409L2629.43 277.406L2629.43 277.406C2629.69 277.193 2630.07 277.228 2630.28 277.484C2630.49 277.739 2630.46 278.118 2630.2 278.331L2630.2 278.332C2630.2 278.332 2630.2 278.333 2630.2 278.334C2630.2 278.336 2630.19 278.338 2630.19 278.342C2630.18 278.349 2630.17 278.36 2630.15 278.375C2630.12 278.404 2630.07 278.447 2630 278.502C2629.87 278.613 2629.68 278.771 2629.46 278.964C2629.01 279.35 2628.41 279.872 2627.82 280.418C2627.22 280.966 2626.63 281.529 2626.2 281.999C2625.98 282.236 2625.81 282.436 2625.7 282.592C2625.68 282.627 2625.66 282.658 2625.64 282.683C2625.66 282.709 2625.68 282.74 2625.7 282.775C2625.81 282.931 2625.98 283.131 2626.2 283.368C2626.63 283.838 2627.22 284.401 2627.82 284.949C2628.41 285.495 2629.01 286.017 2629.46 286.403C2629.68 286.596 2629.87 286.754 2630 286.864C2630.07 286.919 2630.12 286.963 2630.15 286.992C2630.17 287.007 2630.18 287.018 2630.19 287.025C2630.19 287.029 2630.2 287.031 2630.2 287.033L2630.2 287.036C2630.46 287.249 2630.49 287.628 2630.28 287.883Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-close-without-circle-Stroke-20" viewBox="251.92 83.39 16.05 16.05"><g> <path d="M256.28 94.3741L259.236 91.4182L256.281 88.4629C256.085 88.267 256.085 87.9494 256.281 87.7535C256.476 87.5578 256.794 87.5577 256.99 87.7535L259.945 90.7089L262.901 87.7535C263.096 87.5577 263.414 87.5578 263.61 87.7535C263.806 87.9494 263.806 88.267 263.61 88.4629L260.655 91.4182L263.61 94.3741C263.806 94.5699 263.806 94.8876 263.61 95.0834C263.415 95.2792 263.097 95.2791 262.901 95.0834L259.945 92.1275L256.989 95.0834C256.793 95.2791 256.476 95.2792 256.28 95.0834C256.084 94.8876 256.084 94.5699 256.28 94.3741Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-facebook-Stroke-24" viewBox="2149.92 1301.86 19.26 19.26"><g> <path d="M2156.45 1308.29C2156.45 1305.74 2158.52 1303.67 2161.07 1303.67H2164.6C2164.94 1303.67 2165.21 1303.94 2165.21 1304.28V1307.49C2165.21 1307.82 2164.94 1308.09 2164.6 1308.09H2162.07C2161.52 1308.09 2161.07 1308.54 2161.07 1309.09V1309.69H2163.88C2164.08 1309.69 2164.27 1309.79 2164.38 1309.95C2164.49 1310.12 2164.52 1310.33 2164.44 1310.51L2163.36 1313.32C2163.27 1313.55 2163.05 1313.71 2162.8 1313.71H2161.07V1318.72C2161.07 1319.05 2160.8 1319.32 2160.47 1319.32H2157.05C2156.72 1319.32 2156.45 1319.05 2156.45 1318.72V1313.71H2154.49C2154.16 1313.71 2153.89 1313.44 2153.89 1313.1V1310.29C2153.89 1309.96 2154.16 1309.69 2154.49 1309.69H2156.45V1308.29ZM2157.66 1310.29C2157.66 1310.63 2157.39 1310.9 2157.05 1310.9H2155.1V1312.5H2157.05C2157.39 1312.5 2157.66 1312.77 2157.66 1313.1V1318.12H2159.87V1313.1C2159.87 1312.77 2160.14 1312.5 2160.47 1312.5H2162.39L2163.01 1310.9H2160.47C2160.14 1310.9 2159.87 1310.63 2159.87 1310.29V1309.09C2159.87 1307.87 2160.85 1306.88 2162.07 1306.88H2164V1304.88H2161.07C2159.18 1304.88 2157.66 1306.4 2157.66 1308.29V1310.29Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-info-Stroke-16" viewBox="1200.55 3906.40 12.84 12.84"><g> <path d="M1211.39 3912.83C1211.39 3910.39 1209.41 3908.41 1206.97 3908.41C1204.53 3908.41 1202.56 3910.39 1202.56 3912.83C1202.56 3915.27 1204.53 3917.24 1206.97 3917.24C1209.41 3917.24 1211.39 3915.27 1211.39 3912.83ZM1212.19 3912.83C1212.19 3915.71 1209.85 3918.04 1206.97 3918.04C1204.09 3918.04 1201.76 3915.71 1201.76 3912.83C1201.76 3909.95 1204.09 3907.61 1206.97 3907.61C1209.85 3907.61 1212.19 3909.95 1212.19 3912.83Z" fill="currentColor" /> <path d="M1206.57 3914.75V3912.59C1206.57 3912.36 1206.75 3912.19 1206.97 3912.19C1207.19 3912.19 1207.37 3912.36 1207.37 3912.59V3914.75C1207.37 3914.98 1207.19 3915.15 1206.97 3915.15C1206.75 3915.15 1206.57 3914.98 1206.57 3914.75Z" fill="currentColor" /> <path d="M1206.57 3910.91V3910.9C1206.57 3910.68 1206.75 3910.5 1206.97 3910.5C1207.19 3910.5 1207.37 3910.68 1207.37 3910.9V3910.91C1207.37 3911.13 1207.19 3911.31 1206.97 3911.31C1206.75 3911.31 1206.57 3911.13 1206.57 3910.91Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-insights-Stroke-20" viewBox="2148.31 340.00 16.05 16.05"><g> <path d="M2152.49 347.686C2152.49 347.594 2152.42 347.519 2152.33 347.519H2150.99C2150.9 347.52 2150.82 347.594 2150.82 347.686V352.368C2150.82 352.46 2150.9 352.535 2150.99 352.535H2152.33C2152.42 352.535 2152.49 352.46 2152.49 352.368V347.686ZM2153.5 352.368C2153.5 353.014 2152.97 353.538 2152.33 353.538H2150.99C2150.34 353.538 2149.82 353.014 2149.82 352.368V347.686C2149.82 347.04 2150.34 346.516 2150.99 346.516H2152.33C2152.97 346.516 2153.5 347.04 2153.5 347.686V352.368Z" fill="currentColor" /> <path d="M2161.86 350.361C2161.86 350.269 2161.78 350.194 2161.69 350.194H2160.35C2160.26 350.195 2160.18 350.269 2160.18 350.361V352.368C2160.18 352.46 2160.26 352.535 2160.35 352.535H2161.69C2161.78 352.535 2161.86 352.46 2161.86 352.368V350.361ZM2162.86 352.368C2162.86 353.014 2162.34 353.539 2161.69 353.539H2160.35C2159.7 353.538 2159.18 353.014 2159.18 352.368V350.361C2159.18 349.715 2159.7 349.191 2160.35 349.191H2161.69C2162.33 349.191 2162.86 349.715 2162.86 350.361V352.368Z" fill="currentColor" /> <path d="M2157.17 343.674C2157.17 343.582 2157.1 343.507 2157.01 343.507H2155.67C2155.58 343.507 2155.5 343.582 2155.5 343.674V352.368C2155.5 352.46 2155.58 352.535 2155.67 352.535H2157.01C2157.1 352.535 2157.17 352.46 2157.17 352.368V343.674ZM2158.18 352.368C2158.18 353.014 2157.65 353.538 2157.01 353.538H2155.67C2155.02 353.538 2154.5 353.014 2154.5 352.368V343.674C2154.5 343.028 2155.02 342.504 2155.67 342.504H2157.01C2157.65 342.504 2158.18 343.028 2158.18 343.674V352.368Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-instagram-Stroke-24" viewBox="1676.43 1301.86 19.26 19.26"><g> <path d="M1692.69 1307.49C1692.69 1306.05 1691.52 1304.88 1690.08 1304.88H1682.06C1680.62 1304.88 1679.45 1306.05 1679.45 1307.49V1315.51C1679.45 1316.95 1680.62 1318.12 1682.06 1318.12H1690.08C1691.52 1318.12 1692.69 1316.95 1692.69 1315.51V1307.49ZM1693.89 1315.51C1693.89 1317.62 1692.19 1319.32 1690.08 1319.32H1682.06C1679.95 1319.32 1678.24 1317.62 1678.24 1315.51V1307.49C1678.24 1305.38 1679.95 1303.67 1682.06 1303.67H1690.08C1692.19 1303.67 1693.89 1305.38 1693.89 1307.49V1315.51Z" fill="currentColor" /> <path d="M1689.08 1311.5C1689.08 1309.84 1687.73 1308.49 1686.07 1308.49C1684.41 1308.49 1683.06 1309.84 1683.06 1311.5C1683.06 1313.16 1684.41 1314.51 1686.07 1314.51C1687.73 1314.51 1689.08 1313.16 1689.08 1311.5ZM1690.28 1311.5C1690.28 1313.83 1688.4 1315.71 1686.07 1315.71C1683.74 1315.71 1681.86 1313.83 1681.86 1311.5C1681.86 1309.17 1683.74 1307.29 1686.07 1307.29C1688.4 1307.29 1690.28 1309.17 1690.28 1311.5Z" fill="currentColor" /> <path d="M1690.49 1306.48C1690.82 1306.48 1691.09 1306.75 1691.09 1307.08C1691.09 1307.42 1690.82 1307.69 1690.49 1307.69H1690.48C1690.15 1307.69 1689.88 1307.42 1689.88 1307.08C1689.88 1306.75 1690.15 1306.48 1690.48 1306.48H1690.49Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-menu-Stroke-24" viewBox="251.18 275.46 19.26 19.26"><g> <path d="M262.42 280.476C262.752 280.476 263.022 280.746 263.022 281.078C263.022 281.411 262.752 281.68 262.42 281.68H254.395C254.063 281.68 253.793 281.411 253.793 281.078C253.793 280.746 254.063 280.476 254.395 280.476H262.42Z" fill="currentColor" /> <path d="M267.235 284.489C267.568 284.489 267.837 284.758 267.837 285.091C267.837 285.423 267.568 285.693 267.235 285.693H254.395C254.063 285.693 253.793 285.423 253.793 285.091C253.793 284.758 254.063 284.489 254.395 284.489H267.235Z" fill="currentColor" /> <path d="M267.235 288.502C267.568 288.502 267.837 288.771 267.837 289.103C267.837 289.436 267.568 289.705 267.235 289.705H254.395C254.063 289.705 253.793 289.436 253.793 289.103C253.793 288.771 254.063 288.502 254.395 288.502H267.235Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-no-ads-Stroke-20" viewBox="728.68 2907.28 16.05 16.05"><g> <path d="M742.219 2915.31C742.219 2912.26 739.749 2909.79 736.702 2909.79C733.655 2909.79 731.185 2912.26 731.185 2915.31C731.185 2918.36 733.655 2920.83 736.702 2920.83C739.749 2920.83 742.219 2918.36 742.219 2915.31ZM743.223 2915.31C743.223 2918.91 740.303 2921.83 736.702 2921.83C733.101 2921.83 730.182 2918.91 730.182 2915.31C730.182 2911.71 733.101 2908.79 736.702 2908.79C740.303 2908.79 743.223 2911.71 743.223 2915.31Z" fill="currentColor" /> <path d="M741.07 2910.94C741.266 2911.14 741.266 2911.46 741.07 2911.65L733.045 2919.68C732.849 2919.87 732.531 2919.87 732.335 2919.68C732.139 2919.48 732.139 2919.16 732.335 2918.97L740.36 2910.94C740.556 2910.75 740.874 2910.75 741.07 2910.94Z" fill="currentColor" /> <path d="M735.491 2915.1C735.744 2914.99 736.04 2915.1 736.154 2915.35L736.73 2916.63L737.601 2917.2C737.869 2917.37 737.922 2917.74 737.728 2917.98L737.685 2918.03L736.71 2918.99C736.501 2919.2 736.167 2919.2 735.961 2919L735.922 2918.95L734.966 2917.8C734.892 2917.71 734.851 2917.6 734.851 2917.48V2915.49H735.201C735.224 2915.32 735.328 2915.17 735.491 2915.1ZM735.854 2917.3L736.368 2917.92L736.567 2917.72L736.061 2917.4C735.98 2917.34 735.916 2917.27 735.877 2917.18L735.854 2917.13V2917.3Z" fill="currentColor" /> <path d="M735.019 2915.48V2913.47C735.019 2913.19 735.243 2912.97 735.52 2912.97C735.797 2912.97 736.022 2913.19 736.022 2913.47V2915.48C736.022 2915.75 735.797 2915.98 735.52 2915.98C735.243 2915.98 735.019 2915.75 735.019 2915.48Z" fill="currentColor" /> <path d="M738.819 2911.51C739.042 2911.41 739.292 2911.48 739.439 2911.66C739.83 2912.12 740.08 2912.51 740.24 2912.9C740.4 2913.29 740.456 2913.66 740.497 2914.03L740.517 2914.31C740.528 2914.58 740.513 2914.85 740.472 2915.12C740.418 2915.48 740.354 2915.81 740.196 2916.16C740.039 2916.51 739.803 2916.86 739.442 2917.3V2917.3C739.296 2917.47 739.044 2917.54 738.819 2917.45L735.403 2915.98H734.027C733.75 2915.98 733.526 2915.75 733.526 2915.48V2913.48C733.526 2913.2 733.75 2912.98 734.027 2912.98H735.403L738.819 2911.51ZM735.703 2913.94C735.641 2913.97 735.573 2913.98 735.505 2913.98H734.529V2914.98H735.505L735.606 2914.99C735.64 2914.99 735.672 2915 735.703 2915.02L738.886 2916.38C739.083 2916.12 739.201 2915.93 739.279 2915.75C739.382 2915.52 739.43 2915.3 739.48 2914.97C739.522 2914.7 739.529 2914.42 739.5 2914.14C739.463 2913.79 739.418 2913.54 739.311 2913.28C739.228 2913.08 739.1 2912.85 738.887 2912.57L735.703 2913.94Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-pause-Stroke-16" viewBox="491.13 2364.39 12.84 12.84"><g> <path d="M501.969 2370.81C501.969 2368.37 499.993 2366.39 497.555 2366.39C495.117 2366.39 493.141 2368.37 493.141 2370.81C493.141 2373.25 495.117 2375.22 497.555 2375.22C499.993 2375.22 501.969 2373.25 501.969 2370.81ZM502.771 2370.81C502.771 2373.69 500.436 2376.03 497.555 2376.03C494.674 2376.03 492.339 2373.69 492.339 2370.81C492.339 2367.93 494.674 2365.59 497.555 2365.59C500.436 2365.59 502.771 2367.93 502.771 2370.81Z" fill="currentColor" /> <path d="M495.95 2372.25V2369.36C495.95 2369.14 496.129 2368.96 496.351 2368.96C496.573 2368.96 496.752 2369.14 496.752 2369.36V2372.25C496.752 2372.47 496.573 2372.65 496.351 2372.65C496.129 2372.65 495.95 2372.47 495.95 2372.25ZM498.357 2372.25V2369.36C498.357 2369.14 498.537 2368.96 498.759 2368.96C498.98 2368.96 499.16 2369.14 499.16 2369.36V2372.25C499.16 2372.47 498.98 2372.65 498.759 2372.65C498.537 2372.65 498.357 2372.47 498.357 2372.25Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-play-Solid-32" viewBox="289.71 2425.38 25.68 25.68"><g> <path d="M302.545 2427.79C308.307 2427.79 312.978 2432.46 312.978 2438.22C312.978 2443.98 308.307 2448.65 302.545 2448.65C296.784 2448.65 292.113 2443.98 292.113 2438.22C292.113 2432.46 296.784 2427.79 302.545 2427.79ZM301.687 2435.62C300.975 2435.27 300.138 2435.79 300.138 2436.58V2439.86C300.138 2440.65 300.975 2441.17 301.687 2440.82L304.965 2439.18C305.753 2438.78 305.753 2437.66 304.965 2437.26L301.687 2435.62Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-play-Stroke-16" viewBox="254.39 2364.39 12.84 12.84"><g> <path d="M265.229 2370.81C265.229 2368.37 263.253 2366.39 260.815 2366.39C258.377 2366.39 256.401 2368.37 256.401 2370.81C256.401 2373.25 258.377 2375.22 260.815 2375.22C263.253 2375.22 265.229 2373.25 265.229 2370.81ZM266.031 2370.81C266.031 2373.69 263.696 2376.03 260.815 2376.03C257.934 2376.03 255.599 2373.69 255.599 2370.81C255.599 2367.93 257.934 2365.59 260.815 2365.59C263.696 2365.59 266.031 2367.93 266.031 2370.81Z" fill="currentColor" /> <path d="M259.21 2369.99C259.21 2369.29 259.943 2368.84 260.565 2369.15L262.205 2369.97C262.894 2370.32 262.894 2371.3 262.205 2371.65L260.565 2372.47C259.943 2372.78 259.21 2372.32 259.21 2371.63V2369.99ZM260.013 2371.63C260.013 2371.73 260.117 2371.79 260.206 2371.75L261.846 2370.93C261.944 2370.88 261.944 2370.74 261.846 2370.69L260.206 2369.87C260.117 2369.83 260.013 2369.89 260.013 2369.99V2371.63Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-pro-Stroke-16" viewBox="967.02 2878.39 12.84 12.84"><path d="M978.391 2884.82C978.391 2882.97 976.894 2881.47 975.047 2881.47H971.837C969.991 2881.47 968.493 2882.97 968.493 2884.82C968.493 2886.66 969.991 2888.16 971.837 2888.16H975.047C976.894 2888.16 978.39 2886.66 978.391 2884.82ZM979.193 2884.82C979.193 2887.1 977.337 2888.96 975.047 2888.96H971.837C969.547 2888.96 967.691 2887.11 967.691 2884.82C967.691 2882.53 969.547 2880.67 971.837 2880.67H975.047C977.337 2880.67 979.193 2882.53 979.193 2884.82Z" fill="currentColor" /> <g> <path d="M975.599 2884.76C975.599 2884.9 975.616 2885.04 975.65 2885.15C975.688 2885.27 975.739 2885.37 975.805 2885.46C975.873 2885.54 975.956 2885.6 976.053 2885.65C976.15 2885.7 976.261 2885.72 976.387 2885.72C976.509 2885.72 976.619 2885.7 976.716 2885.65C976.816 2885.6 976.899 2885.54 976.964 2885.46C977.033 2885.37 977.084 2885.27 977.118 2885.15C977.156 2885.04 977.174 2884.9 977.174 2884.76C977.174 2884.61 977.156 2884.48 977.118 2884.37C977.084 2884.25 977.033 2884.14 976.964 2884.06C976.899 2883.98 976.816 2883.91 976.716 2883.86C976.619 2883.82 976.509 2883.8 976.387 2883.8C976.261 2883.8 976.15 2883.82 976.053 2883.87C975.956 2883.91 975.873 2883.98 975.805 2884.07C975.739 2884.15 975.688 2884.25 975.65 2884.37C975.616 2884.49 975.599 2884.62 975.599 2884.76ZM977.863 2884.76C977.863 2885.01 977.825 2885.24 977.748 2885.43C977.673 2885.62 977.571 2885.78 977.439 2885.92C977.308 2886.04 977.151 2886.14 976.969 2886.21C976.789 2886.27 976.595 2886.3 976.387 2886.3C976.184 2886.3 975.993 2886.27 975.813 2886.21C975.633 2886.14 975.476 2886.04 975.342 2885.92C975.208 2885.78 975.103 2885.62 975.026 2885.43C974.948 2885.24 974.91 2885.01 974.91 2884.76C974.91 2884.51 974.95 2884.28 975.03 2884.09C975.11 2883.9 975.217 2883.74 975.351 2883.6C975.488 2883.47 975.645 2883.37 975.822 2883.31C976.001 2883.24 976.19 2883.21 976.387 2883.21C976.589 2883.21 976.78 2883.24 976.96 2883.31C977.14 2883.37 977.297 2883.47 977.431 2883.6C977.565 2883.74 977.671 2883.9 977.748 2884.09C977.825 2884.28 977.863 2884.51 977.863 2884.76Z" fill="currentColor" /> <path d="M973.128 2883.24C973.573 2883.24 973.914 2883.32 974.151 2883.48C974.387 2883.64 974.506 2883.89 974.506 2884.22C974.506 2884.43 974.457 2884.6 974.36 2884.73C974.266 2884.86 974.129 2884.96 973.949 2885.03C974.009 2885.11 974.072 2885.19 974.138 2885.29C974.203 2885.38 974.268 2885.48 974.33 2885.59C974.396 2885.69 974.459 2885.8 974.519 2885.92C974.579 2886.03 974.634 2886.14 974.686 2886.24H973.937C973.882 2886.15 973.827 2886.05 973.77 2885.95C973.715 2885.85 973.658 2885.75 973.598 2885.66C973.541 2885.56 973.484 2885.48 973.427 2885.39C973.37 2885.31 973.313 2885.23 973.256 2885.16H972.927V2886.24H972.259V2883.32C972.404 2883.29 972.554 2883.27 972.708 2883.26C972.865 2883.25 973.005 2883.24 973.128 2883.24ZM973.166 2883.81C973.118 2883.81 973.073 2883.81 973.034 2883.82C972.996 2883.82 972.961 2883.82 972.927 2883.83V2884.63H973.115C973.366 2884.63 973.546 2884.6 973.654 2884.54C973.763 2884.47 973.817 2884.37 973.817 2884.22C973.817 2884.07 973.761 2883.97 973.65 2883.91C973.541 2883.84 973.38 2883.81 973.166 2883.81Z" fill="currentColor" /> <path d="M970.395 2883.24C970.837 2883.24 971.176 2883.32 971.413 2883.48C971.65 2883.63 971.769 2883.89 971.769 2884.24C971.769 2884.6 971.649 2884.86 971.409 2885.02C971.169 2885.17 970.827 2885.25 970.382 2885.25H970.172V2886.24H969.504V2883.32C969.65 2883.29 969.804 2883.27 969.967 2883.26C970.129 2883.25 970.272 2883.24 970.395 2883.24ZM970.437 2883.81C970.389 2883.81 970.34 2883.81 970.292 2883.82C970.246 2883.82 970.206 2883.82 970.172 2883.83V2884.68H970.382C970.613 2884.68 970.787 2884.65 970.904 2884.59C971.021 2884.53 971.079 2884.41 971.079 2884.24C971.079 2884.15 971.064 2884.09 971.032 2884.03C971.004 2883.98 970.961 2883.93 970.904 2883.9C970.85 2883.87 970.783 2883.85 970.703 2883.83C970.623 2883.82 970.534 2883.81 970.437 2883.81Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-right-arrow-Stroke-20" viewBox="253.56 848.05 16.05 16.05"><path d="M259.226 851.741C259.403 851.529 259.72 851.5 259.933 851.677L259.936 851.68C259.938 851.682 259.941 851.684 259.944 851.687C259.952 851.694 259.964 851.704 259.979 851.716C260.009 851.741 260.052 851.778 260.107 851.824C260.218 851.918 260.376 852.052 260.566 852.215C260.944 852.54 261.449 852.983 261.956 853.447C262.461 853.91 262.975 854.402 263.365 854.825C263.559 855.036 263.733 855.239 263.861 855.421C263.925 855.511 263.985 855.607 264.031 855.703C264.073 855.789 264.125 855.922 264.125 856.075C264.125 856.228 264.073 856.361 264.031 856.447C263.985 856.543 263.925 856.639 263.861 856.73C263.733 856.911 263.559 857.115 263.365 857.325C262.975 857.748 262.461 858.24 261.956 858.703C261.449 859.167 260.944 859.61 260.565 859.936C260.376 860.099 260.218 860.233 260.107 860.326C260.052 860.373 260.009 860.409 259.979 860.434C259.964 860.447 259.952 860.457 259.944 860.463C259.941 860.466 259.938 860.469 259.936 860.47L259.933 860.473C259.72 860.651 259.403 860.622 259.226 860.409C259.048 860.196 259.077 859.879 259.29 859.702H259.291C259.291 859.702 259.292 859.701 259.293 859.7C259.295 859.698 259.298 859.696 259.301 859.694C259.308 859.687 259.319 859.677 259.334 859.665C259.363 859.641 259.406 859.605 259.46 859.56C259.569 859.468 259.725 859.335 259.911 859.175C260.285 858.853 260.783 858.418 261.279 857.963C261.777 857.507 262.267 857.037 262.629 856.645C262.81 856.448 262.95 856.281 263.042 856.151C263.062 856.123 263.075 856.096 263.088 856.075C263.075 856.054 263.062 856.028 263.042 855.999C262.95 855.87 262.81 855.703 262.629 855.505C262.267 855.113 261.777 854.644 261.279 854.187C260.783 853.733 260.285 853.297 259.911 852.976C259.725 852.815 259.569 852.683 259.46 852.591C259.406 852.545 259.363 852.509 259.334 852.485C259.319 852.473 259.308 852.463 259.301 852.457C259.298 852.454 259.295 852.452 259.293 852.451L259.291 852.448C259.078 852.271 259.048 851.954 259.226 851.741Z" fill="currentColor" /></symbol>
+<symbol id="ic-right-arrow-Stroke-24" viewBox="251.95 783.85 19.26 19.26"><path d="M258.748 788.28C258.96 788.024 259.339 787.99 259.595 788.202L259.21 788.665L259.596 788.202L259.599 788.205C259.601 788.207 259.605 788.21 259.61 788.214C259.619 788.222 259.633 788.234 259.65 788.248C259.686 788.278 259.739 788.322 259.806 788.379C259.938 788.491 260.128 788.652 260.355 788.847C260.809 789.238 261.416 789.769 262.024 790.326C262.63 790.881 263.246 791.471 263.715 791.979C263.948 792.231 264.157 792.476 264.31 792.694C264.387 792.803 264.459 792.918 264.514 793.033C264.564 793.137 264.627 793.296 264.627 793.48C264.627 793.663 264.564 793.823 264.514 793.926C264.459 794.041 264.387 794.156 264.31 794.265C264.157 794.483 263.948 794.728 263.715 794.98C263.246 795.488 262.63 796.078 262.024 796.633C261.416 797.19 260.809 797.721 260.355 798.112C260.128 798.308 259.938 798.469 259.806 798.581C259.739 798.637 259.686 798.681 259.65 798.711C259.633 798.726 259.619 798.738 259.61 798.745C259.605 798.749 259.601 798.752 259.599 798.754L259.596 798.757H259.595C259.339 798.97 258.96 798.935 258.748 798.679C258.535 798.424 258.57 798.045 258.825 797.832V797.832C258.826 797.831 258.827 797.83 258.828 797.829C258.831 797.827 258.834 797.825 258.838 797.821C258.847 797.814 258.86 797.803 258.878 797.788C258.912 797.759 258.963 797.716 259.028 797.661C259.159 797.55 259.346 797.392 259.57 797.199C260.018 796.813 260.615 796.291 261.211 795.745C261.809 795.197 262.396 794.634 262.831 794.164C263.049 793.927 263.216 793.727 263.326 793.571C263.351 793.536 263.37 793.505 263.386 793.48C263.37 793.454 263.351 793.423 263.326 793.388C263.216 793.233 263.049 793.032 262.831 792.795C262.396 792.325 261.809 791.762 261.211 791.214C260.615 790.668 260.018 790.146 259.57 789.76C259.346 789.567 259.159 789.409 259.028 789.299C258.963 789.244 258.912 789.2 258.878 789.171C258.86 789.156 258.847 789.145 258.838 789.138C258.834 789.135 258.831 789.132 258.828 789.13L258.825 789.127C258.57 788.914 258.535 788.535 258.748 788.28Z" fill="currentColor" /></symbol>
+<symbol id="ic-search-Stroke-24" viewBox="487.95 535.70 19.26 19.26"><g> <path d="M501.142 548.891C501.377 548.656 501.758 548.656 501.993 548.891L505.203 552.101C505.438 552.336 505.438 552.717 505.203 552.952C504.968 553.187 504.587 553.187 504.352 552.952L501.142 549.742C500.907 549.507 500.907 549.126 501.142 548.891Z" fill="currentColor" /> <path d="M502.571 544.502C502.571 541.288 499.966 538.683 496.752 538.683C493.539 538.683 490.934 541.288 490.934 544.502C490.934 547.715 493.539 550.32 496.752 550.32C499.966 550.32 502.571 547.715 502.571 544.502ZM503.774 544.502C503.774 548.38 500.63 551.524 496.752 551.524C492.874 551.524 489.73 548.38 489.73 544.502C489.73 540.623 492.874 537.48 496.752 537.48C500.63 537.48 503.774 540.623 503.774 544.502Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-store-Stroke-20" viewBox="1436.48 77.04 16.05 16.05"><g> <path d="M1440.67 81.0533C1440.67 80.7763 1440.89 80.5517 1441.17 80.5517C1441.45 80.5517 1441.67 80.7763 1441.67 81.0533C1441.67 81.8843 1442.35 82.558 1443.18 82.558C1444.01 82.558 1444.68 81.8843 1444.68 81.0533C1444.68 80.7763 1444.91 80.5517 1445.18 80.5517C1445.46 80.5517 1445.68 80.7763 1445.68 81.0533C1445.68 82.4383 1444.56 83.5611 1443.18 83.5611C1441.79 83.5611 1440.67 82.4383 1440.67 81.0533Z" fill="currentColor" /> <path d="M1446.26 78.5455C1447.23 78.5455 1448.04 79.3078 1448.09 80.2821L1448.61 89.645C1448.67 90.6991 1447.83 91.5862 1446.78 91.5862H1439.57C1438.52 91.5862 1437.68 90.6991 1437.74 89.645L1438.26 80.2829C1438.31 79.3084 1439.12 78.5455 1440.1 78.5455H1446.26ZM1440.1 79.5486C1439.65 79.5486 1439.29 79.8956 1439.26 80.3386L1438.74 89.7006C1438.71 90.1798 1439.09 90.583 1439.57 90.5831H1446.78C1447.26 90.583 1447.64 90.1798 1447.61 89.7006L1447.09 80.3378C1447.07 79.895 1446.7 79.5486 1446.26 79.5486H1440.1Z" fill="currentColor" /> <path d="M1448.63 78.5455C1449.59 78.5456 1450.39 79.2789 1450.47 80.232L1451.25 89.594C1451.34 90.6663 1450.49 91.5862 1449.41 91.5862H1440.33V90.5831H1449.41C1449.9 90.5831 1450.29 90.1652 1450.25 89.6779L1449.47 80.315C1449.43 79.8819 1449.07 79.5487 1448.63 79.5486H1441V78.5455H1448.63Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-tick-mark-Stroke-20" viewBox="1911.57 3678.29 16.05 16.05"><g> <path d="M1925.12 3686.32C1925.12 3683.27 1922.65 3680.8 1919.6 3680.8C1916.55 3680.8 1914.08 3683.27 1914.08 3686.32C1914.08 3689.37 1916.55 3691.84 1919.6 3691.84C1922.65 3691.84 1925.12 3689.37 1925.12 3686.32ZM1926.12 3686.32C1926.12 3689.92 1923.2 3692.84 1919.6 3692.84C1916 3692.84 1913.08 3689.92 1913.08 3686.32C1913.08 3682.72 1916 3679.8 1919.6 3679.8C1923.2 3679.8 1926.12 3682.72 1926.12 3686.32Z" fill="currentColor" /> <path d="M1921.64 3684.17C1921.84 3683.97 1922.15 3683.96 1922.35 3684.15C1922.55 3684.34 1922.56 3684.66 1922.37 3684.86C1921.5 3685.76 1920.66 3686.66 1920.04 3687.34C1919.73 3687.67 1919.47 3687.96 1919.29 3688.15C1919.2 3688.25 1919.13 3688.33 1919.08 3688.38C1919.06 3688.41 1919.04 3688.43 1919.03 3688.44C1919.02 3688.45 1919.02 3688.45 1919.01 3688.46L1919.01 3688.46C1918.83 3688.66 1918.53 3688.68 1918.32 3688.52C1918.32 3688.51 1918.31 3688.51 1918.3 3688.5C1918.3 3688.5 1918.29 3688.49 1918.29 3688.49C1918.28 3688.48 1918.28 3688.48 1918.27 3688.48C1918.26 3688.47 1918.26 3688.47 1918.25 3688.46C1918.25 3688.46 1918.25 3688.46 1918.25 3688.46C1918.24 3688.45 1918.24 3688.45 1918.24 3688.45C1918.23 3688.44 1918.23 3688.45 1918.22 3688.44C1918.22 3688.43 1918.21 3688.43 1918.21 3688.42C1918.19 3688.41 1918.2 3688.42 1918.19 3688.41L1918.12 3688.35C1918.12 3688.35 1918.12 3688.35 1918.11 3688.35L1918.1 3688.34C1918.06 3688.31 1918.12 3688.35 1918.08 3688.32C1918.07 3688.31 1918.08 3688.33 1918.07 3688.31C1918.06 3688.31 1918.06 3688.31 1918.06 3688.31L1918.05 3688.29C1918.04 3688.29 1918.04 3688.29 1918.04 3688.29C1918.03 3688.28 1918.03 3688.28 1918.02 3688.28C1918.02 3688.27 1918.02 3688.27 1918.02 3688.27C1918.01 3688.27 1918.01 3688.27 1918.01 3688.26L1917.95 3688.22C1917.94 3688.21 1917.86 3688.14 1917.84 3688.13C1917.82 3688.11 1917.82 3688.11 1917.79 3688.09L1917.78 3688.08C1917.78 3688.08 1917.78 3688.08 1917.77 3688.08C1917.77 3688.08 1917.77 3688.07 1917.77 3688.07C1917.76 3688.06 1917.76 3688.06 1917.74 3688.05C1917.7 3688.02 1917.69 3688.01 1917.65 3687.98C1917.62 3687.95 1917.67 3688 1917.64 3687.97C1917.62 3687.95 1917.65 3687.98 1917.63 3687.96L1917.6 3687.93C1917.59 3687.93 1917.59 3687.93 1917.59 3687.93L1917.58 3687.92C1917.57 3687.92 1917.57 3687.91 1917.57 3687.91L1917.52 3687.88C1917.51 3687.86 1917.53 3687.88 1917.52 3687.87C1917.51 3687.87 1917.51 3687.87 1917.51 3687.86L1917.5 3687.85C1917.48 3687.84 1917.5 3687.86 1917.49 3687.85C1917.47 3687.83 1917.48 3687.84 1917.47 3687.83C1917.46 3687.82 1917.46 3687.82 1917.45 3687.81L1917.41 3687.79C1917.4 3687.78 1917.4 3687.78 1917.4 3687.77C1917.37 3687.75 1917.4 3687.78 1917.38 3687.76C1917.38 3687.76 1917.38 3687.76 1917.38 3687.76C1917.37 3687.75 1917.37 3687.75 1917.37 3687.75C1917.37 3687.75 1917.36 3687.75 1917.36 3687.75C1917.35 3687.74 1917.36 3687.75 1917.35 3687.74L1917.31 3687.71C1917.27 3687.68 1917.32 3687.71 1917.29 3687.68C1917.26 3687.67 1917.29 3687.69 1917.27 3687.67C1917.26 3687.66 1917.28 3687.68 1917.26 3687.67C1917.26 3687.66 1917.26 3687.67 1917.26 3687.66C1917.23 3687.64 1917.26 3687.66 1917.23 3687.64L1917.22 3687.63C1917.22 3687.63 1917.22 3687.63 1917.22 3687.63C1917.21 3687.62 1917.21 3687.62 1917.2 3687.62C1917.19 3687.61 1917.19 3687.61 1917.18 3687.6C1917.17 3687.59 1917.16 3687.58 1917.16 3687.58C1917.14 3687.57 1917.16 3687.58 1917.14 3687.57C1917.14 3687.57 1917.14 3687.57 1917.14 3687.57C1917.14 3687.57 1917.14 3687.57 1917.14 3687.57C1917.13 3687.56 1917.15 3687.57 1917.13 3687.56C1917.13 3687.56 1917.13 3687.56 1917.13 3687.56C1917.12 3687.55 1917.13 3687.56 1917.12 3687.55C1917.12 3687.55 1917.12 3687.55 1917.12 3687.55C1917.12 3687.55 1917.12 3687.55 1917.12 3687.55C1917.12 3687.55 1917.11 3687.55 1917.11 3687.55C1917.1 3687.54 1917.11 3687.55 1917.1 3687.54C1917.1 3687.54 1917.1 3687.54 1917.1 3687.53C1917.1 3687.53 1917.1 3687.53 1917.1 3687.53C1917.09 3687.53 1917.1 3687.54 1917.09 3687.53C1917.07 3687.51 1917.08 3687.52 1917.06 3687.5C1917.04 3687.48 1916.95 3687.42 1916.95 3687.42C1916.93 3687.4 1916.91 3687.38 1916.9 3687.37C1916.89 3687.36 1916.89 3687.36 1916.88 3687.36C1916.88 3687.36 1916.88 3687.36 1916.88 3687.36H1916.88C1916.66 3687.18 1916.63 3686.87 1916.8 3686.65C1916.97 3686.43 1917.29 3686.4 1917.51 3686.57L1917.51 3686.58C1917.52 3686.59 1917.5 3686.57 1917.53 3686.59C1917.57 3686.62 1917.53 3686.59 1917.58 3686.63C1917.61 3686.65 1917.58 3686.63 1917.6 3686.65L1917.61 3686.66L1917.61 3686.66L1917.61 3686.66L1917.62 3686.66L1917.62 3686.66L1917.62 3686.66L1917.62 3686.66C1917.63 3686.67 1917.62 3686.67 1917.63 3686.67C1917.66 3686.7 1917.62 3686.66 1917.65 3686.69C1917.66 3686.69 1917.66 3686.7 1917.66 3686.7C1917.66 3686.7 1917.67 3686.7 1917.67 3686.7L1917.68 3686.71C1917.68 3686.72 1917.68 3686.71 1917.69 3686.72C1917.68 3686.72 1917.68 3686.72 1917.69 3686.72C1917.69 3686.72 1917.69 3686.72 1917.69 3686.72C1917.69 3686.72 1917.69 3686.72 1917.69 3686.73L1917.7 3686.73L1917.71 3686.74L1917.71 3686.74L1917.73 3686.75C1917.73 3686.75 1917.73 3686.75 1917.73 3686.76C1917.74 3686.76 1917.73 3686.75 1917.74 3686.76C1917.74 3686.76 1917.74 3686.76 1917.74 3686.76C1917.74 3686.76 1917.74 3686.76 1917.74 3686.76C1917.76 3686.77 1917.73 3686.76 1917.75 3686.77L1917.75 3686.77C1917.75 3686.77 1917.75 3686.77 1917.76 3686.78C1917.76 3686.78 1917.76 3686.78 1917.76 3686.78L1917.78 3686.8C1917.79 3686.8 1917.8 3686.81 1917.81 3686.82C1917.81 3686.82 1917.85 3686.85 1917.86 3686.86C1917.87 3686.86 1917.86 3686.86 1917.87 3686.87C1917.89 3686.88 1917.87 3686.87 1917.88 3686.88C1917.89 3686.88 1917.89 3686.88 1917.9 3686.89C1917.9 3686.89 1917.91 3686.9 1917.91 3686.9C1917.91 3686.9 1917.91 3686.9 1917.91 3686.9C1917.92 3686.91 1917.93 3686.92 1917.94 3686.93L1917.97 3686.95C1917.98 3686.95 1917.98 3686.95 1917.98 3686.96C1917.99 3686.96 1917.99 3686.96 1917.99 3686.96C1917.99 3686.96 1917.99 3686.97 1918 3686.97C1918 3686.97 1918 3686.97 1918 3686.97C1918 3686.97 1918 3686.97 1918 3686.97C1918 3686.97 1918.01 3686.98 1918.01 3686.98C1918.02 3686.98 1918.01 3686.98 1918.02 3686.98L1918.04 3687C1918.04 3687.01 1918.04 3687.01 1918.05 3687.01C1918.05 3687.01 1918.05 3687.01 1918.05 3687.01C1918.05 3687.01 1918.05 3687.01 1918.05 3687.01L1918.06 3687.02C1918.07 3687.02 1918.07 3687.02 1918.07 3687.03L1918.08 3687.03C1918.08 3687.03 1918.08 3687.04 1918.08 3687.04L1918.09 3687.04C1918.09 3687.05 1918.09 3687.05 1918.1 3687.05L1918.11 3687.06C1918.12 3687.07 1918.18 3687.12 1918.19 3687.13C1918.2 3687.13 1918.27 3687.19 1918.28 3687.2C1918.29 3687.21 1918.29 3687.2 1918.3 3687.21C1918.32 3687.23 1918.3 3687.21 1918.31 3687.22C1918.32 3687.23 1918.32 3687.23 1918.33 3687.23C1918.33 3687.23 1918.33 3687.24 1918.33 3687.24C1918.33 3687.24 1918.34 3687.24 1918.34 3687.24C1918.34 3687.25 1918.34 3687.25 1918.35 3687.25C1918.35 3687.25 1918.35 3687.25 1918.35 3687.26C1918.36 3687.26 1918.36 3687.26 1918.36 3687.26C1918.36 3687.26 1918.36 3687.26 1918.37 3687.27C1918.37 3687.27 1918.37 3687.27 1918.37 3687.27C1918.41 3687.3 1918.39 3687.28 1918.42 3687.31C1918.44 3687.32 1918.46 3687.34 1918.47 3687.35C1918.49 3687.36 1918.56 3687.42 1918.58 3687.44L1918.58 3687.44C1918.76 3687.24 1919.01 3686.97 1919.3 3686.66C1919.93 3685.98 1920.77 3685.07 1921.64 3684.17Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-youtube-Stroke-24" viewBox="1913.18 1301.87 19.26 19.26"><g> <path d="M1919.8 1309.67C1919.8 1308.59 1920.96 1307.92 1921.9 1308.45L1925.1 1310.28C1926.04 1310.82 1926.04 1312.18 1925.1 1312.72L1921.9 1314.55C1920.96 1315.08 1919.8 1314.4 1919.8 1313.33V1309.67ZM1921 1313.33C1921 1313.48 1921.17 1313.58 1921.3 1313.5L1924.5 1311.67C1924.64 1311.6 1924.64 1311.4 1924.5 1311.32L1921.3 1309.5C1921.17 1309.42 1921 1309.52 1921 1309.67V1313.33Z" fill="currentColor" /> <path d="M1930.23 1308.45C1930.23 1307.22 1929.39 1306.18 1928.23 1306.03C1926.58 1305.8 1924.74 1305.68 1922.81 1305.68C1920.87 1305.68 1919.04 1305.8 1917.39 1306.03C1916.23 1306.18 1915.39 1307.22 1915.39 1308.45V1314.55C1915.39 1315.78 1916.23 1316.81 1917.39 1316.97C1919.04 1317.19 1920.87 1317.32 1922.81 1317.32C1924.74 1317.32 1926.58 1317.19 1928.23 1316.97C1929.39 1316.81 1930.23 1315.78 1930.23 1314.55V1308.45ZM1931.44 1314.55C1931.44 1316.32 1930.2 1317.92 1928.39 1318.16C1926.68 1318.39 1924.79 1318.52 1922.81 1318.52C1920.82 1318.52 1918.94 1318.39 1917.23 1318.16C1915.41 1317.92 1914.18 1316.32 1914.18 1314.55V1308.45C1914.18 1306.68 1915.41 1305.08 1917.23 1304.84C1918.94 1304.6 1920.82 1304.48 1922.81 1304.48C1924.79 1304.48 1926.68 1304.6 1928.39 1304.84C1930.2 1305.08 1931.44 1306.68 1931.44 1308.45V1314.55Z" fill="currentColor" /> </g></symbol>
+</svg>
+<script>
+/* CricHeroes icon loader (ch-master): <i class="ic" data-ic="slug" data-s="20" data-t="Stroke"></i> -> sprite symbol */
+window.CHIcons = { hydrate: function (root) {
+  (root || document).querySelectorAll('i.ic[data-ic]:not([data-done])').forEach(function (el) {
+    var s = el.dataset.s || '20', t = el.dataset.t || 'Stroke', id = 'ic-' + el.dataset.ic + '-' + t + '-' + s;
+    if (!document.getElementById(id)) { console.warn('CHIcons: not embedded', id); return; }
+    el.dataset.done = '1';
+    el.setAttribute('aria-hidden', 'true');
+    if (!el.style.width) { el.style.width = s + 'px'; el.style.height = s + 'px'; }
+    el.innerHTML = '<svg width="100%" height="100%" focusable="false"><use href="#' + id + '"/></svg>';
+  });
+} };
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', function () { CHIcons.hydrate(); }) : CHIcons.hydrate();
+</script><!-- ch-icons:end -->
+<script>document.documentElement.classList.add('js');</script>
+<a class="ch-skip" href="#main">Skip to content</a>
+
+<!-- ═══ Existing site header: unchanged, not part of this redesign (see site-chrome.css) ═══ -->
+<header class="site-header" data-open="false">
+  <a class="site-header__logo" href="https://cricheroes.com/" aria-label="CricHeroes home">
+    <img src="https://media.cricheroes.in/server_images/website_images/cricheroes_logo_22_07_26.gif" alt="CricHeroes - Your cricket matters">
+  </a>
+  <nav class="site-header__nav" id="site-nav" aria-label="Main">
+    <ul>
+      <li><button type="button" aria-haspopup="true">Live scores <span class="site-header__caret"></span></button>
+        <ul class="site-header__menu">
+          <li><a href="https://cricheroes.com/live-matches">Matches</a></li>
+          <li><a href="https://cricheroes.com/tournaments">Tournaments</a></li>
+          <li><a href="https://cricheroes.com/associations">Associations</a></li>
+        </ul></li>
+      <li><button type="button" aria-haspopup="true">Network <span class="site-header__caret"></span></button>
+        <ul class="site-header__menu">
+          <li><a href="https://cricheroes.com/community">Community</a></li>
+          <li><a href="https://cricheroes.com/looking-for">Looking</a></li>
+        </ul></li>
+      <li><button type="button" aria-haspopup="true">Add ons <span class="site-header__caret"></span></button>
+        <ul class="site-header__menu">
+          <li><a href="https://cricheroes.com/cricheroes-pro" aria-current="page">CricHeroes PRO</a></li>
+          <li><a href="https://cricheroes.com/crichereos-capture">CricHeroes capture</a></li>
+          <li><a href="https://cricheroes.com/cricket-score-ticker-overlay">Go live with camera</a></li>
+          <li><a href="https://cricheroes.com/live-stream-page">Go live with phone</a></li>
+          <li><a href="https://cricheroes.com/white-label-app">Your app</a></li>
+          <li><a href="https://cricheroes.com/your-web">Your web</a></li>
+          <li><a href="https://cricheroes.com/super-sponsor">Super sponsor</a></li>
+        </ul></li>
+      <li><button type="button" aria-haspopup="true">More <span class="site-header__caret"></span></button>
+        <ul class="site-header__menu">
+          <li><a href="https://cricheroes.com/cricket-tournament-organiser-handbook">Tournament guide</a></li>
+          <li><a href="https://cricheroes.com/cricket-tips">Cricket tips</a></li>
+          <li><a href="https://cricheroes.com/cricket-news">News</a></li>
+          <li><a href="https://cricheroes.com/faq">FAQs</a></li>
+          <li><a href="https://blog.cricheroes.com/">Blogs</a></li>
+          <li><a href="https://cricheroes.com/score-cricket-tournaments-free">Organize tournament</a></li>
+          <li><a href="https://awards.cricheroes.com">CricHeroes awards</a></li>
+          <li><a href="https://blog.cricheroes.com/cricket-tools/">Cricket Tools</a></li>
+        </ul></li>
+      <li><a href="https://cricheroes.com/store">Store</a></li>
+            <li><a href="https://cricheroes.com/careers">Jobs</a></li>
+      <li><a href="https://cricheroes.com/contact-us">Contact us</a></li>
+    </ul>
+  </nav>
+  <div class="site-header__stores">
+    <a href="https://crhero.link/campaign/TwRw"><img src="https://media.cricheroes.in/cricheroes_website_new/images/logos/play_store.png" alt="Google Play Store"></a>
+    <a href="https://apps.apple.com/us/app/cricheroes-cricket-scoring-app/id1222844050"><img src="https://media.cricheroes.in/cricheroes_website_new/images/logos/app_store.png" alt="Apple App Store"></a>
+  </div>
+  <a class="site-header__signin" href="https://cricheroes.com/login">Sign in</a>
+  <button class="site-header__search" type="button" aria-label="Search"><i class="ic" data-ic="search" data-s="24"></i></button>
+  <button class="site-header__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><i class="ic" data-ic="menu" data-s="24"></i></button>
+</header>
+<div class="site-header__spacer"></div>
+
+<main id="main">
+
+  <!-- ═══ Hero ═══ -->
+  <section class="hero ch-section--comfortable" aria-labelledby="hero-title">
+    <img class="hero__parabola" src="assets/parabola-teal.svg" alt="">
+    <div class="ch-container hero__grid">
+      <div class="hero__text">
+        <span class="ch-chip ch-chip--action"><i class="ic" data-ic="pro" data-s="16"></i>CricHeroes PRO</span>
+        <h1 class="ch-display-sm" id="hero-title">Become a better cricketer with CricInsights</h1>
+        <p class="ch-body-lg hero__lede">CricHeroes PRO is the only membership you need as a cricketer. Study your game, read your opponents and plan every match.</p>
+        <ul class="hero__points">
+          <li><i class="ic" data-ic="insights" data-s="20"></i>10 CricInsights tools</li>
+          <li><i class="ic" data-ic="no-ads" data-s="20"></i>No intrusive ads</li>
+          <li><i class="ic" data-ic="store" data-s="20"></i>Store discount</li>
+        </ul>
+        <div class="ch-row">
+          <a class="ch-btn ch-btn--primary ch-btn--lg" id="hero-cta" href="#plans">Become PRO today</a>
+          <a class="ch-btn ch-btn--grey ch-btn--lg" href="#features">See CricInsights</a>
+        </div>
+        <p class="ch-body-sm hero__price">Plans start at <strong>₹249 for 3 months</strong>. Buy here on the web or in the CricHeroes app.</p>
+      </div>
+      <div class="hero__phones" aria-hidden="true">
+        <img src="https://media.cricheroes.in/server_images/website_images/cricInsights-features/batting-insights.jpg" alt="" width="355" height="764">
+        <img src="https://media.cricheroes.in/server_images/website_images/cricInsights-features/compare.jpg" alt="" width="355" height="764">
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PRO privileges ═══ -->
+  <section class="ch-section--comfortable" aria-labelledby="priv-title">
+    <div class="ch-container">
+      <div class="sec-head reveal">
+        <p class="ch-eyebrow">PRO privileges</p>
+        <h2 class="ch-headline-md" id="priv-title">Everything you get with PRO</h2>
+        <p class="ch-body-lg">One membership for your game, on the app and on the web.</p>
+      </div>
+      <ul class="priv">
+        <li class="ch-card priv__card priv__card--lead reveal">
+          <div class="priv__body">
+            <h3 class="ch-headline-sm">CricInsights</h3>
+            <p class="ch-body-lg">Improve your game with world-class insights on your batting, your bowling, your team and your opponents.</p>
+            <a class="link" href="#features">See all 10 tools <i class="ic" data-ic="right-arrow" data-s="20"></i></a>
+          </div>
+          <img src="https://media.cricheroes.in/server_images/website_images/pro-page/cricinsights.png" alt="CricInsights screens showing a wagon wheel and pre-match ground insights" width="910" height="780" loading="lazy">
+        </li>
+        <li class="ch-card priv__card reveal">
+          <img src="https://media.cricheroes.in/server_images/website_images/pro-page/no-ads.png" alt="" width="910" height="780" loading="lazy">
+          <div class="priv__body">
+            <h3 class="ch-title-md">No intrusive ads</h3>
+            <p class="ch-body-sm">No interruptions. Just you and your cricket, ad-free on the CricHeroes app and web.</p>
+          </div>
+        </li>
+        <li class="ch-card priv__card reveal">
+          <img src="https://media.cricheroes.in/server_images/website_images/pro-page/tdr.png" alt="" width="910" height="780" loading="lazy">
+          <div class="priv__body">
+            <h3 class="ch-title-md">Store discount</h3>
+            <p class="ch-body-sm">An exclusive discount on CricHeroes store products, including your favourite jerseys.</p>
+            <div class="priv__tags"><span class="ch-chip">India only</span></div>
+          </div>
+        </li>
+        <li class="ch-card priv__card reveal">
+          <img src="https://media.cricheroes.in/server_images/website_images/pro-page/live-stream.png" alt="" width="910" height="780" loading="lazy">
+          <div class="priv__body">
+            <h3 class="ch-title-md">Livestream</h3>
+            <p class="ch-body-sm">Stream 5 matches free with PRO Infinity. Use them within 1 year.</p>
+            <div class="priv__tags"><span class="ch-chip ch-chip--action">PRO Infinity</span></div>
+          </div>
+        </li>
+        <li class="ch-card priv__card reveal">
+          <img src="https://media.cricheroes.in/server_images/website_images/pro-page/pro-tshirt.png" alt="" width="910" height="780" loading="lazy">
+          <div class="priv__body">
+            <h3 class="ch-title-md">PRO t-shirt</h3>
+            <p class="ch-body-sm">Free with PRO Infinity. With PRO Annum you get the option to buy one.</p>
+            <div class="priv__tags"><span class="ch-chip ch-chip--action">PRO Infinity</span><span class="ch-chip">India only</span></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ CricInsights features ═══ -->
+  <section class="sec--white ch-section--comfortable" id="features" aria-labelledby="fx-title">
+    <div class="ch-container">
+      <div class="sec-head reveal">
+        <p class="ch-eyebrow">CricInsights features</p>
+        <h2 class="ch-headline-md" id="fx-title">10 ways to read your game</h2>
+        <p class="ch-body-lg">Pick a tool to see what it shows you.</p>
+      </div>
+      <div class="fx reveal">
+        <div class="fx__tabs" role="tablist" aria-label="CricInsights features" aria-orientation="vertical">
+          <button class="fx__tab" role="tab" type="button" id="fx-t1" aria-controls="fx-panel" aria-selected="true" data-img="batting-insights"><span class="ch-num">01</span><span class="fx__name">Batting insights</span><i class="ic" data-ic="right-arrow" data-s="20"></i></button>
+          <button class="fx__tab" role="tab" type="button" id="fx-t2" aria-controls="fx-panel" aria-selected="false" tabindex="-1" data-img="batting-insights"><span class="ch-num">02</span><span class="fx__name">Bowling insights</span><i class="ic" data-ic="right-arrow" data-s="20"></i></button>
+          <button class="fx__tab" role="tab" type="button" id="fx-t3" aria-controls="fx-panel" aria-selected="false" tabindex="-1" data-img="compare"><span class="ch-num">03</span><span class="fx__name">Compare</span><i class="ic" data-ic="right-arrow" data-s="20"></i></button>
+          <button class="fx__tab" role="tab" type="button" id="fx-t4" aria-controls="fx-panel" aria-selected="false" tabindex="-1" data-img="face-off"><span class="ch-num">04</span><span class="fx__name">Face off</span><i class="ic" data-ic="right-arrow" data-s="20"></i></button>
+          <button class="fx__tab" role="tab" type="button" id="fx-t5" aria-controls="fx-panel" aria-selected="false" tabindex="-1" data-img="live-match-insights"><span class="ch-num">05</span><span class="fx__name">Live match insights</span><i class="ic" data-ic="right-arrow" data-s="20"></i></button>
+          <button class="fx__tab" role="tab" type="button" id="fx-t6" aria-controls="fx-panel" aria-selected="false" tabindex="-1" data-img="past-match-insights"><span class="ch-num">06</span><span class="fx__name">Past match insights</span><i class="ic" data-ic="right-arrow" data-s="20"></i></button>
+          <button class="fx__tab" role="tab" type="button" id="fx-t7" aria-controls="fx-panel" aria-selected="false" tabindex="-1" data-img="past-match-insights"><span class="ch-num">07</span><span class="fx__name">Upcoming match insights</span><i class="ic" data-ic="right-arrow" data-s="20"></i></button>
+          <button class="fx__tab" role="tab" type="button" id="fx-t8" aria-controls="fx-panel" aria-selected="false" tabindex="-1" data-img="team-insights"><span class="ch-num">08</span><span class="fx__name">Team insights</span><i class="ic" data-ic="right-arrow" data-s="20"></i></button>
+          <button class="fx__tab" role="tab" type="button" id="fx-t9" aria-controls="fx-panel" aria-selected="false" tabindex="-1" data-img="team-compare"><span class="ch-num">09</span><span class="fx__name">Team compare</span><i class="ic" data-ic="right-arrow" data-s="20"></i></button>
+          <button class="fx__tab" role="tab" type="button" id="fx-t10" aria-controls="fx-panel" aria-selected="false" tabindex="-1" data-img="tournament-insights"><span class="ch-num">10</span><span class="fx__name">Tournament insights</span><i class="ic" data-ic="right-arrow" data-s="20"></i></button>
+        </div>
+        <div class="fx__panel" role="tabpanel" id="fx-panel" aria-labelledby="fx-t1" tabindex="0">
+          <div class="fx__shot">
+            <img id="fx-img" src="https://media.cricheroes.in/server_images/website_images/cricInsights-features/batting-insights.jpg" alt="Batting insights screen in the CricHeroes app" width="355" height="764">
+          </div>
+          <div class="fx__cap" aria-live="polite">
+            <p class="ch-label-md ch-num" id="fx-count">01 of 10</p>
+            <h3 class="ch-headline-sm" id="fx-name">Batting insights</h3>
+            <p class="ch-body-md" id="fx-desc">See how you score your runs and how you get out, so you know what to work on before your next innings.</p>
+            <ul class="fx__points" id="fx-points"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Plans ═══ -->
+  <section class="ch-section--comfortable" id="plans" aria-labelledby="plans-title">
+    <div class="ch-container">
+      <div class="sec-head reveal">
+        <p class="ch-eyebrow">Plans</p>
+        <h2 class="ch-headline-md" id="plans-title">Choose your plan</h2>
+        <p class="ch-body-lg">Every plan includes CricInsights and an ad-free CricHeroes.</p>
+      </div>
+      <!-- Developers: each Buy now button starts the web purchase for its plan (data-plan). Target URL to be decided. -->
+      <ul class="plans">
+        <li class="ch-card plan reveal">
+          <div class="plan__top"><h3 class="ch-title-lg">PRO Ninety</h3></div>
+          <p class="plan__price"><strong class="ch-headline-lg ch-num">₹249</strong><span class="ch-body-md">for 3 months</span></p>
+          <p class="ch-body-sm plan__sub">About ₹83 a month</p>
+          <ul class="plan__list">
+            <li><i class="ic" data-ic="tick-mark" data-s="20"></i><span>CricInsights</span></li>
+            <li><i class="ic" data-ic="tick-mark" data-s="20"></i><span>No intrusive ads</span></li>
+            <li><i class="ic" data-ic="tick-mark" data-s="20"></i><span>Store discount</span><small>India only</small></li>
+            <li class="is-off"><i class="ic" data-ic="close-without-circle" data-s="20"></i><span><span class="ch-visually-hidden">Not included: </span>Free live streams</span></li>
+            <li class="is-off"><i class="ic" data-ic="close-without-circle" data-s="20"></i><span><span class="ch-visually-hidden">Not included: </span>PRO t-shirt</span></li>
+          </ul>
+          <a class="ch-btn ch-btn--grey" href="#" data-plan="ninety" aria-label="Buy PRO Ninety">Buy now</a>
+        </li>
+        <li class="ch-card plan plan--pick reveal">
+          <div class="plan__top"><h3 class="ch-title-lg">PRO Annum</h3><span class="ch-chip ch-chip--action">Recommended</span></div>
+          <p class="plan__price"><strong class="ch-headline-lg ch-num">₹499</strong><span class="ch-body-md">for 1 year</span></p>
+          <p class="ch-body-sm plan__sub">About ₹42 a month</p>
+          <ul class="plan__list">
+            <li><i class="ic" data-ic="tick-mark" data-s="20"></i><span>CricInsights</span></li>
+            <li><i class="ic" data-ic="tick-mark" data-s="20"></i><span>No intrusive ads</span></li>
+            <li><i class="ic" data-ic="tick-mark" data-s="20"></i><span>Store discount</span><small>India only</small></li>
+            <li class="is-off"><i class="ic" data-ic="close-without-circle" data-s="20"></i><span><span class="ch-visually-hidden">Not included: </span>Free live streams</span></li>
+            <li class="is-off"><i class="ic" data-ic="close-without-circle" data-s="20"></i><span><span class="ch-visually-hidden">Not included: </span>PRO t-shirt</span><small>Option to buy one · India only</small></li>
+          </ul>
+          <a class="ch-btn ch-btn--primary" id="plans-cta" href="#" data-plan="annum" aria-label="Buy PRO Annum">Buy now</a>
+        </li>
+        <li class="ch-card plan reveal">
+          <div class="plan__top"><h3 class="ch-title-lg">PRO Infinity</h3></div>
+          <p class="plan__price"><strong class="ch-headline-lg ch-num">₹4,999</strong><span class="ch-body-md">for a lifetime</span></p>
+          <p class="ch-body-sm plan__sub">Pay once</p>
+          <ul class="plan__list">
+            <li><i class="ic" data-ic="tick-mark" data-s="20"></i><span>CricInsights</span></li>
+            <li><i class="ic" data-ic="tick-mark" data-s="20"></i><span>No intrusive ads</span></li>
+            <li><i class="ic" data-ic="tick-mark" data-s="20"></i><span>Store discount</span><small>India only</small></li>
+            <li><i class="ic" data-ic="tick-mark" data-s="20"></i><span>Free live streams</span><small>5 matches · use within 1 year</small></li>
+            <li><i class="ic" data-ic="tick-mark" data-s="20"></i><span>PRO t-shirt</span><small>Free · India only</small></li>
+          </ul>
+          <a class="ch-btn ch-btn--grey" href="#" data-plan="infinity" aria-label="Buy PRO Infinity">Buy now</a>
+        </li>
+      </ul>
+      <div class="plans__foot reveal">
+        <p class="ch-body-sm note"><i class="ic" data-ic="info" data-s="16"></i>Buy here on the web, or in the CricHeroes app. <a class="link" href="https://crhero.link/campaign/iSwv">Open the app</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Testimonials ═══ -->
+  <section class="say ch-section--comfortable" aria-labelledby="say-title">
+    <div class="ch-container">
+      <div class="sec-head reveal">
+        <p class="ch-eyebrow">Testimonials</p>
+        <h2 class="ch-headline-md" id="say-title">What PRO members say</h2>
+        <p class="ch-body-lg">Players and captains, in their own words.</p>
+      </div>
+    </div>
+    <!-- Two rows drift in opposite directions. They pause on hover, on keyboard focus and with the Pause button.
+         With reduced motion on, nothing moves and each row scrolls by hand. The script repeats each row to fill the loop. -->
+    <div class="say__rows reveal">
+      <ul class="say__row" aria-label="Testimonials from PRO members">
+        <li><figure class="ch-card tcard">
+          <figcaption class="tcard__by"><img src="https://media.cricheroes.in/server_images/pro-purchase-four/harshvardhan_sharma.jpg" alt="" loading="lazy"><p class="ch-label-lg">Harshvardhan Sharma<span class="ch-body-sm">Gurugram</span></p></figcaption>
+          <blockquote>PRO has given me detailed insights into the game of my team as well as opponents. It has helped me plan things ahead of the game and also to improve on the weaker areas.</blockquote>
+        </figure></li>
+        <li><figure class="ch-card tcard">
+          <figcaption class="tcard__by"><img src="https://media.cricheroes.in/server_images/pro-purchase-four/shobhit_sinha.jpg" alt="" loading="lazy"><p class="ch-label-lg">Shobhit Sinha<span class="ch-body-sm">Greater Noida</span></p></figcaption>
+          <blockquote>Loving this app, way to go! My game plan has certainly improved after using the insights from CricHeroes.</blockquote>
+        </figure></li>
+        <li><figure class="ch-card tcard">
+          <figcaption class="tcard__by"><img src="https://media.cricheroes.in/server_images/pro-purchase-four/george_edward.jpg" alt="" loading="lazy"><p class="ch-label-lg">Geroge Edward Ngegma<span class="ch-body-sm">Sierra Leone</span></p></figcaption>
+          <blockquote>I enjoy and love the CricInsights which I use as a clue as to where my strengths are, what I should try to do, highlights my weaknesses to be fully aware of it and helps set a new and highly competitive challenge day by day.</blockquote>
+        </figure></li>
+        <li><figure class="ch-card tcard">
+          <figcaption class="tcard__by"><img src="https://media.cricheroes.in/server_images/pro-purchase-four/tahir_hussain.jpeg" alt="" loading="lazy"><p class="ch-label-lg">Tahir Hussain<span class="ch-body-sm">New Delhi</span></p></figcaption>
+          <blockquote>PRO - one click tracker for all the cricketing events, profiles, teams and strategise accordingly.</blockquote>
+        </figure></li>
+      </ul>
+      <ul class="say__row say__row--back" aria-label="More testimonials from PRO members">
+        <li><figure class="ch-card tcard">
+          <figcaption class="tcard__by"><img src="https://media.cricheroes.in/server_images/pro-purchase-four/dewank_pro.jpeg" alt="" loading="lazy"><p class="ch-label-lg">Dewank<span class="ch-body-sm">Bengaluru</span></p></figcaption>
+          <blockquote>PRO has been a very helpful throughout the year. It has helped me become a better player as well as captain. For every match, we look insights and make our strategy accordingly. And individual player also compete with other players to improve his stats and become better player day by day.</blockquote>
+        </figure></li>
+        <li><figure class="ch-card tcard">
+          <figcaption class="tcard__by"><img src="https://media.cricheroes.in/server_images/pro-purchase-four/kushagra_ojha.jpg" alt="" loading="lazy"><p class="ch-label-lg">Kushagra Ojha<span class="ch-body-sm">Jaipur</span></p></figcaption>
+          <blockquote>Proud to be CricHeroes Pro member and big thanks to the team who have created this platform where we analyse our performance &amp; take corrective steps.</blockquote>
+        </figure></li>
+        <li><figure class="ch-card tcard">
+          <figcaption class="tcard__by"><img src="https://media.cricheroes.in/server_images/pro-purchase-four/vikram_s_pro.jpg" alt="" loading="lazy"><p class="ch-label-lg">Vikram S<span class="ch-body-sm">Noida</span></p></figcaption>
+          <blockquote>I used it for two years now. But it actually makes me think that is it worth the stats I am getting out of it.</blockquote>
+        </figure></li>
+      </ul>
+    </div>
+    <div class="ch-container say__ctrl">
+      <button class="ch-btn ch-btn--grey ch-btn--sm" type="button" id="say-pause" aria-pressed="false">
+        <i class="ic" data-ic="pause" data-s="16"></i><i class="ic" data-ic="play" data-s="16" hidden></i><span>Pause</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══ CricHeroes in numbers ═══ -->
+  <section class="ch-section--comfortable" aria-labelledby="nums-title">
+    <div class="ch-container nums">
+      <div class="nums__lead reveal">
+        <p class="ch-eyebrow">CricHeroes in numbers</p>
+        <h2 class="ch-headline-md" id="nums-title">Join the world’s largest cricket network</h2>
+        <p class="ch-body-lg">Players, scorers, umpires and organisers have built it one match at a time since the first match was scored on 17&nbsp;Oct&nbsp;2016.</p>
+        <a class="ch-btn ch-btn--primary ch-btn--lg" id="nums-cta" href="#plans">Become PRO today</a>
+      </div>
+      <div class="nums__grid reveal">
+        <dl class="ch-card stat"><dt class="ch-body-md">Matches</dt><dd class="ch-num">2 crore+</dd></dl>
+        <dl class="ch-card stat"><dt class="ch-body-md">Players</dt><dd class="ch-num">5.3 crore+</dd></dl>
+        <dl class="ch-card stat"><dt class="ch-body-md">Tournaments</dt><dd class="ch-num">11.6 lakh+</dd></dl>
+        <dl class="ch-card stat"><dt class="ch-body-md">First match scored</dt><dd class="ch-num">17 Oct 2016</dd></dl>
+        <div class="ch-card assoc">
+          <h3 class="ch-title-sm">Proud associates</h3>
+          <dl>
+            <div><dt>ICC</dt><dd class="ch-num">52+</dd></div>
+            <div><dt>BCCI</dt><dd class="ch-num">23+</dd></div>
+            <div><dt>Districts</dt><dd class="ch-num">200+</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CricBaba ═══ -->
+  <section class="sec--white ch-section--comfortable" aria-labelledby="baba-title">
+    <div class="ch-container">
+      <div class="sec-head sec-head--split reveal">
+        <div>
+          <p class="ch-eyebrow">Watch</p>
+          <h2 class="ch-headline-md" id="baba-title">Have you met CricBaba yet?</h2>
+          <p class="ch-body-lg">Five short videos on the questions every team asks.</p>
+        </div>
+        <div class="rail-nav" data-rail="baba-rail">
+          <button class="ch-btn ch-btn--grey ch-btn--icon" type="button" data-dir="-1" aria-label="Previous videos"><i class="ic" data-ic="back-arrow" data-s="24"></i></button>
+          <button class="ch-btn ch-btn--grey ch-btn--icon" type="button" data-dir="1" aria-label="Next videos"><i class="ic" data-ic="right-arrow" data-s="24"></i></button>
+        </div>
+      </div>
+      <ul class="rail" id="baba-rail" tabindex="0" aria-label="CricBaba videos">
+        <li><article class="ch-card video">
+          <button class="video__play" type="button" data-yt="03sVmDXSk4U" aria-label="Play video: Strategy kya hai captain?"><img src="https://i.ytimg.com/vi/03sVmDXSk4U/hqdefault.jpg" alt="" loading="lazy"><i class="ic" data-ic="play" data-s="32" data-t="Solid"></i></button>
+          <h3 class="ch-title-sm">Strategy kya hai captain?</h3>
+        </article></li>
+        <li><article class="ch-card video">
+          <button class="video__play" type="button" data-yt="7ym5PRSUk4s" aria-label="Play video: No wickets in last 4 matches?"><img src="https://i.ytimg.com/vi/7ym5PRSUk4s/hqdefault.jpg" alt="" loading="lazy"><i class="ic" data-ic="play" data-s="32" data-t="Solid"></i></button>
+          <h3 class="ch-title-sm">No wickets in last 4 matches?</h3>
+        </article></li>
+        <li><article class="ch-card video">
+          <button class="video__play" type="button" data-yt="rOK7Lr-YXsE" aria-label="Play video: Chasing 180+ target in a T20 match?"><img src="https://i.ytimg.com/vi/rOK7Lr-YXsE/hqdefault.jpg" alt="" loading="lazy"><i class="ic" data-ic="play" data-s="32" data-t="Solid"></i></button>
+          <h3 class="ch-title-sm">Chasing 180+ target in a T20 match?</h3>
+        </article></li>
+        <li><article class="ch-card video">
+          <button class="video__play" type="button" data-yt="EbcH5X0q0qg" aria-label="Play video: Lost the match because of one dropped catch?"><img src="https://i.ytimg.com/vi/EbcH5X0q0qg/hqdefault.jpg" alt="" loading="lazy"><i class="ic" data-ic="play" data-s="32" data-t="Solid"></i></button>
+          <h3 class="ch-title-sm">Lost the match because of one dropped catch?</h3>
+        </article></li>
+        <li><article class="ch-card video">
+          <button class="video__play" type="button" data-yt="Rop69ZYrOZU" aria-label="Play video: Always batting first after winning the toss?"><img src="https://i.ytimg.com/vi/Rop69ZYrOZU/hqdefault.jpg" alt="" loading="lazy"><i class="ic" data-ic="play" data-s="32" data-t="Solid"></i></button>
+          <h3 class="ch-title-sm">Always batting first after winning the toss?</h3>
+        </article></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- ═══ Footer: redesigned with more detail (asked for on 8 Dec 2026). Links come from the live site menu.
+     Legal and social links match the live cricheroes.com footer (checked 8 Dec 2026). ═══ -->
+<footer class="ch-footer foot" id="site-footer">
+  <div class="ch-container">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <a href="https://cricheroes.com/" aria-label="CricHeroes home"><img src="ds/logos/horizontal-logo-full.svg" alt="" width="200" height="40"></a>
+        <p class="ch-body-md">Become a better cricketer. Become a <strong>CricHeroes PRO</strong>.</p>
+        <div class="ch-row">
+          <a class="ch-btn ch-btn--grey" href="https://crhero.link/campaign/TwRw"><img src="https://media.cricheroes.in/cricheroes_website_new/images/logos/play_store.png" alt="" width="20" height="20">Google Play</a>
+          <a class="ch-btn ch-btn--grey" href="https://apps.apple.com/us/app/cricheroes-cricket-scoring-app/id1222844050"><img src="https://media.cricheroes.in/cricheroes_website_new/images/logos/app_store.png" alt="" width="20" height="20">App Store</a>
+        </div>
+      </div>
+      <nav class="foot__cols" aria-label="Footer">
+        <div>
+          <h2 class="ch-eyebrow">CricHeroes PRO</h2>
+          <ul>
+            <li><a href="#features">CricInsights</a></li>
+            <li><a href="#plans">Plans</a></li>
+            <li><a href="https://cricheroes.com/store">Store</a></li>
+            <li><a href="https://cricheroes.com/faq">FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="ch-eyebrow">Live scores</h2>
+          <ul>
+            <li><a href="https://cricheroes.com/live-matches">Matches</a></li>
+            <li><a href="https://cricheroes.com/tournaments">Tournaments</a></li>
+            <li><a href="https://cricheroes.com/associations">Associations</a></li>
+            <li><a href="https://cricheroes.com/community">Community</a></li>
+            <li><a href="https://cricheroes.com/looking-for">Looking</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="ch-eyebrow">Add ons</h2>
+          <ul>
+            <li><a href="https://cricheroes.com/crichereos-capture">CricHeroes Capture</a></li>
+            <li><a href="https://cricheroes.com/cricket-score-ticker-overlay">Go live with camera</a></li>
+            <li><a href="https://cricheroes.com/live-stream-page">Go live with phone</a></li>
+            <li><a href="https://cricheroes.com/white-label-app">Your app</a></li>
+            <li><a href="https://cricheroes.com/your-web">Your web</a></li>
+            <li><a href="https://cricheroes.com/super-sponsor">Super sponsor</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="ch-eyebrow">Learn</h2>
+          <ul>
+            <li><a href="https://cricheroes.com/cricket-tournament-organiser-handbook">Tournament guide</a></li>
+            <li><a href="https://cricheroes.com/cricket-tips">Cricket tips</a></li>
+            <li><a href="https://cricheroes.com/cricket-news">News</a></li>
+            <li><a href="https://blog.cricheroes.com/">Blogs</a></li>
+            <li><a href="https://blog.cricheroes.com/cricket-tools/">Cricket tools</a></li>
+            <li><a href="https://awards.cricheroes.com">CricHeroes Awards</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="ch-eyebrow">Company</h2>
+          <ul>
+            <li><a href="https://cricheroes.com/aboutus">About</a></li>
+            <li><a href="https://cricheroes.com/careers">Jobs</a></li>
+            <li><a href="https://cricheroes.com/contact-us">Contact us</a></li>
+            <li><a href="https://cricheroes.com/score-cricket-tournaments-free">Organise a tournament</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="foot__bottom">
+      <p class="ch-body-sm">&copy; 2016&ndash;2026 CricHeroes Pvt. Ltd. All rights reserved. CIN: U72901GJ2016PTC092938</p>
+      <ul class="foot__legal">
+        <li><a href="https://cricheroes.com/terms-of-services">Terms of service</a></li>
+        <li><a href="https://cricheroes.com/privacypolicy">Privacy policy</a></li>
+        <li><a href="https://cricheroes.com/paid-services">Paid service terms</a></li>
+        <li><a href="https://cricheroes.com/anti-sexual-harassment-policy">ICC policy</a></li>
+      </ul>
+      <ul class="foot__social">
+        <li><a class="ch-btn ch-btn--ghost ch-btn--icon" href="https://www.youtube.com/cricheroes" aria-label="CricHeroes on YouTube"><i class="ic" data-ic="youtube" data-s="24"></i></a></li>
+        <li><a class="ch-btn ch-btn--ghost ch-btn--icon" href="https://www.instagram.com/cricheroes_app/" aria-label="CricHeroes on Instagram"><i class="ic" data-ic="instagram" data-s="24"></i></a></li>
+        <li><a class="ch-btn ch-btn--ghost ch-btn--icon" href="https://www.facebook.com/CricHeroesApp" aria-label="CricHeroes on Facebook"><i class="ic" data-ic="facebook" data-s="24"></i></a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky action bar: below 840 px only, hidden while another main button is on screen -->
+<div class="buybar" id="buybar" data-show="false">
+  <p class="ch-label-lg">CricHeroes PRO<span>From ₹249 for 3 months</span></p>
+  <a class="ch-btn ch-btn--primary" href="#plans">Become PRO</a>
+</div>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* Site header menu (stand-in for the live mobile menu) */
+  var head = $('.site-header'), burger = $('.site-header__burger');
+  burger.addEventListener('click', function () {
+    var open = head.dataset.open !== 'true';
+    head.dataset.open = String(open);
+    burger.setAttribute('aria-expanded', String(open));
+  });
+
+  /* CricInsights explorer: tabs with roving focus */
+  var tabs = $$('.fx__tab'), panel = $('#fx-panel'), img = $('#fx-img');
+  var base = 'https://media.cricheroes.in/server_images/website_images/cricInsights-features/';
+  /* Draft copy: product team to check each point against the app */
+  var FX = [
+    { d: 'See how you score your runs and how you get out, so you know what to work on before your next innings.',
+      p: ['Wagon wheel of your scoring shots', 'Runs and dismissals for each shot', 'Your record against pace and spin', 'How you get out most often', 'Your form across recent innings'] },
+    { d: 'See where your wickets come from and where the runs go, so you can bowl to your strengths.',
+      p: ['Wickets, economy and strike rate', 'The kinds of wickets you take', 'Your record against left and right-handers', 'Extras you give away', 'Your form across recent matches'] },
+    { d: 'Put your numbers next to any player on CricHeroes and see where you stand.',
+      p: ['Batting stats side by side', 'Bowling stats side by side', 'Runs, average and strike rate', 'Wickets, economy and best figures', '30s, 50s, 100s, fours and sixes'] },
+    { d: 'Pick a player and see your head-to-head record, ball by ball.',
+      p: ['Runs you have scored off their bowling', 'How often they have got you out', 'Their runs against your bowling', 'Balls faced and strike rate', 'A plan for the next time you meet'] },
+    { d: 'Insights that update as the match is played, so you can make the next call with facts.',
+      p: ['Run rate and required rate', 'Partnerships as they build', 'Batter against bowler match-ups', 'Wagon wheel for the innings', 'Who is scoring, and where'] },
+    { d: 'Go back over your last match to see what went right and what went wrong, and come back stronger.',
+      p: ['Over by over comparison of both innings', 'Partnerships and fall of wickets', 'Best batters and bowlers of the match', 'Wagon wheels for both teams', 'The moments that changed the match'] },
+    { d: 'Study the ground and your opponents before the toss, and walk in with a plan.',
+      p: ['How the ground plays: pace or spin', 'Average first-innings score at the venue', 'Toss and batting-first trends', 'Your opponents’ recent form', 'Their key batters and bowlers'] },
+    { d: 'Analyse a whole team, not only its players, before you face them.',
+      p: ['Win and loss record', 'Toss record, and what they choose', 'Top run-scorers and wicket-takers', 'Average scores batting first and chasing', 'Strengths and weak spots'] },
+    { d: 'Compare your team with any other team across every part of the game.',
+      p: ['Toss record of both teams', 'Wins batting first and chasing', 'Average runs scored and conceded', 'Run rates side by side', 'Top performers on each side'] },
+    { d: 'Read a whole tournament and plan for every match in it.',
+      p: ['Top run-scorers and wicket-takers', 'Average scores across the tournament', 'Toss and batting-first trends', 'Fours and sixes hit', 'Teams and players to watch'] }
+  ];
+  function pick(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    var name = $('.fx__name', tab).textContent;
+    img.src = base + tab.dataset.img + '.jpg';
+    img.alt = name + ' screen in the CricHeroes app';
+    $('#fx-count').textContent = $('.ch-num', tab).textContent + ' of 10';
+    $('#fx-name').textContent = name;
+    var fx = FX[tabs.indexOf(tab)];
+    $('#fx-desc').textContent = fx.d;
+    $('#fx-points').innerHTML = fx.p.map(function (t) {
+      return '<li><i class="ic" data-ic="tick-mark" data-s="20"></i><span>' + t + '</span></li>';
+    }).join('');
+    CHIcons.hydrate($('#fx-points'));
+    panel.setAttribute('aria-labelledby', tab.id);
+    if (focus) { tab.focus(); tab.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+  }
+  pick(tabs[0]);
+  /* Preload the screenshots so hover swaps at once */
+  tabs.forEach(function (t) { new Image().src = base + t.dataset.img + '.jpg'; });
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { pick(tab); });
+    /* Mouse hover shows that tool's screen; touch and keyboard still select by tap or arrow keys */
+    tab.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') pick(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      pick(tabs[(to + tabs.length) % tabs.length], true);
+    });
+  });
+
+  /* Testimonials: repeat each row so the drift loops without a gap, and wire the Pause button */
+  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    $$('.say__row').forEach(function (row) {
+      var set = $$('li', row);
+      for (var c = 0; c < 3; c++) set.forEach(function (li) {
+        var copy = li.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        row.appendChild(copy);
+      });
+    });
+  }
+  var sayBtn = $('#say-pause');
+  sayBtn.addEventListener('click', function () {
+    var paused = sayBtn.getAttribute('aria-pressed') !== 'true';
+    sayBtn.setAttribute('aria-pressed', String(paused));
+    $('.say').dataset.paused = String(paused);
+    $$('.ic', sayBtn).forEach(function (ic, i) { ic.hidden = paused ? i === 0 : i === 1; });
+    $('span', sayBtn).textContent = paused ? 'Play' : 'Pause';
+  });
+
+  /* Rails: previous / next */
+  $$('.rail-nav').forEach(function (nav) {
+    var rail = document.getElementById(nav.dataset.rail), btns = $$('button', nav);
+    function sync() {
+      btns[0].disabled = rail.scrollLeft < 8;
+      btns[1].disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8;
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var step = rail.firstElementChild.getBoundingClientRect().width + 24;
+        rail.scrollBy({ left: step * Number(b.dataset.dir), behavior: 'smooth' });
+      });
+    });
+    rail.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+
+  /* Videos: load the player only when asked */
+  $$('.video__play').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.yt + '?autoplay=1';
+      f.title = btn.getAttribute('aria-label').replace('Play video: ', '');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      var box = document.createElement('div');
+      box.className = 'video__play';
+      box.appendChild(f);
+      btn.replaceWith(box);
+      f.focus();
+    });
+  });
+
+  if (!('IntersectionObserver' in window)) { $$('.reveal').forEach(function (el) { el.classList.add('is-in'); }); return; }
+
+  /* Scroll reveal */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal').forEach(function (el) { io.observe(el); });
+
+  /* Sticky bar: show once the hero button has gone, hide while another primary or the footer is on screen */
+  var bar = $('#buybar'), seen = {};
+  var watch = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { seen[en.target.id] = en.isIntersecting; });
+    var past = $('#hero-cta').getBoundingClientRect().bottom < 0;
+    bar.dataset.show = String(past && !seen['plans-cta'] && !seen['nums-cta'] && !seen['site-footer']);
+  });
+  ['hero-cta', 'plans-cta', 'nums-cta', 'site-footer'].forEach(function (id) { watch.observe(document.getElementById(id)); });
+})();
+</script>
+</body>
+</html>
