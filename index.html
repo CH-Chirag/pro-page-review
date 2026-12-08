@@ -1004,5 +1004,6 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   ['hero-cta', 'plan-list', 'nums-cta', 'site-footer'].forEach(function (id) { watch.observe(document.getElementById(id)); });
 })();
 </script>
+<script>(function(){var b='a03d9ba75799';function c(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){if(v.build&&v.build!==b&&location.search.indexOf('v='+v.build)<0)location.replace(location.pathname+'?v='+v.build+location.hash)}).catch(function(){})}c();setInterval(c,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)c()})})();</script>
 </body>
 </html>
